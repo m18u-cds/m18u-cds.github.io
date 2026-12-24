@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCV | 松山研究室</title>
+<meta name="description" content="openFrameworks で OpenCV を使う方法を見てみます。 プロジェクト名は openCv とします。 ofxOpenCv アドオンを使用する はじめに、addons.make ファイルに、以下の１行を記述…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/opencv/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/opencv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="OpenCV">
+<meta property="og:description" content="openFrameworks で OpenCV を使う方法を見てみます。 プロジェクト名は openCv とします。 ofxOpenCv アドオンを使用する はじめに、addons.make ファイルに、以下の１行を記述…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">OpenCV</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>OpenCV</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#ofxopencv-アドオンを使用する">ofxOpenCv アドオンを使用する</a></li>
+    <li><a href="#画像の取り込み">画像の取り込み</a></li>
+    <li><a href="#グレースケールに変換する">グレースケールに変換する</a></li>
+    <li><a href="#背景差分法による移動物体の抽出">背景差分法による移動物体の抽出</a></li>
+    <li><a href="#移動物体の輪郭を取得">移動物体の輪郭を取得</a></li>
+    <li><a href="#取得した輪郭の表示">取得した輪郭の表示</a></li>
+    <li><a href="#動画ファイルへの対応">動画ファイルへの対応</a></li>
+    <li><a href="#検出情報をテキストで表示">検出情報をテキストで表示</a></li>
+    <li><a href="#おまけその他のサンプルプログラム">おまけ：その他のサンプルプログラム</a>
+      <ul>
+        <li><a href="#動かし方">動かし方</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>openFrameworks で OpenCV を使う方法を見てみます。</p>
+<p>プロジェクト名は <code>openCv</code> とします。</p>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/opencv/opencv_hu_34d5184118b1aa84.webp"><img src="../../../lectures/openframeworks/opencv/opencv_hu_c21bad387bfce3b6.webp" srcset="../../../lectures/openframeworks/opencv/opencv_hu_5b1044a57eca02fc.webp 480w, ../../../lectures/openframeworks/opencv/opencv_hu_4ee33e86450de1ec.webp 960w, ../../../lectures/openframeworks/opencv/opencv_hu_c21bad387bfce3b6.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="OpenCVの画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="ofxopencv-アドオンを使用する">ofxOpenCv アドオンを使用する</h2>
+<p>はじめに、<code>addons.make</code> ファイルに、以下の１行を記述します。</p>
+<figure class="code"><figcaption>addons.make</figcaption><div class="highlight" caption="addons.make"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ofxOpenCv</span></span></span></code></pre></div></figure>
+<p>次に、<code>ofApp.h</code> に、必要なヘッダファイルを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="画像の取り込み">画像の取り込み</h2>
+<p>カメラからの画像を取り込む方法を見てみます。</p>
+<p>カメラを扱うオブジェクト <code>ofVideoGrabber</code> と、OpenCV で画像を扱うためのオブジェクト <code>ofxCvColorImage</code> を使用します。</p>
+<p>この２つを <code>ofApp.h</code> ヘッダファイルで作成します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvColorImage</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>この２つのオブジェクトの初期化、更新、描画処理を記述します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>        <span class="c1">// 開発中のログ出力を有効にする。
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="グレースケールに変換する">グレースケールに変換する</h2>
+<p>次への準備として、カラー画像をグレースケールに変換します。</p>
+<p><code>ofApp.h</code> ヘッダファイルに、OpenCV でグレースケール画像を扱うためのオブジェクト <code>ofxCvGrayscaleImage</code> を追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvColorImage</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayImage</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>このオブジェクトの初期化、更新、描画処理を記述します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>        <span class="c1">// 開発中のログ出力を有効にする。
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">grayImage</span> <span class="o">=</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>代入操作 <code>grayImage = colorImg;</code> でカラー画像をグレースケールに変換することができます。</p>
+<hr>
+<h2 id="背景差分法による移動物体の抽出">背景差分法による移動物体の抽出</h2>
+<p>移動する物体を抽出する方法のひとつに、<a href="https://www.google.com/search?q=%E8%83%8C%E6%99%AF%E5%B7%AE%E5%88%86%E6%B3%95">背景差分法</a>というものがあります。</p>
+<p>この手法は、あらかじめ作成した、移動する物体がない画像と、移動する物体も写っている画像との差分を計算することで、移動する物体だけを抽出するというものです。</p>
+<p>この計算処理は、（計算量の削減、照明変化への対応、実装の簡潔性などの要因で）グレースケール画像で行われることが多く、ここでもグレースケール画像を使って計算します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvColorImage</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayImage</span><span class="p">;</span>     <span class="c1">// カメラ画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayBg</span><span class="p">;</span>        <span class="c1">// 背景画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayDiff</span><span class="p">;</span>      <span class="c1">// 差分画像
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bLearnBackground</span><span class="p">;</span>             <span class="c1">// true の時に、背景画像を設定する
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">threshold</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>        <span class="c1">// 開発中のログ出力を有効にする。
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">threshold</span> <span class="o">=</span> <span class="mi">80</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">grayImage</span> <span class="o">=</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">bLearnBackground</span> <span class="o">==</span> <span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">grayBg</span> <span class="o">=</span> <span class="n">grayImage</span><span class="p">;</span>        <span class="c1">// 現在のカメラ画像を背景画像にする
+</span></span></span><span class="line"><span class="cl">            <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">absDiff</span><span class="p">(</span><span class="n">grayBg</span><span class="p">,</span> <span class="n">grayImage</span><span class="p">);</span>    <span class="c1">// 差分を計算
+</span></span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">threshold</span><span class="p">);</span>          <span class="c1">// 二値化。threshold 以上 -&gt; 白(255)、threshold 未満 -&gt; 黒(0)
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">switch</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="sc">&#39; &#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="sc">&#39;+&#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">threshold</span><span class="o">++</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">threshold</span> <span class="o">&gt;</span> <span class="mi">255</span><span class="p">)</span> <span class="n">threshold</span> <span class="o">=</span> <span class="mi">255</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="sc">&#39;-&#39;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">threshold</span><span class="o">--</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">threshold</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="n">threshold</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>bool</code> 型の変数 <code>bLearnBackground</code> は、背景画像を設定する際に使用するフラグです。スペースキーを押すと、その時に入力されているカメラ画像を背景画像としてセットします。</p>
+<p>変数 <code>threshold</code> は画像の２値化の閾値を表します。値の範囲は <code>0-255</code> です。初期値は <code>80</code> とし、キーボードの <code>+</code> と <code>-</code> で増減できるようにしています。値を変更して、２値化の結果がどうなるかを確認してください。</p>
+<hr>
+<h2 id="移動物体の輪郭を取得">移動物体の輪郭を取得</h2>
+<p>背景差分法で抽出した移動物体の輪郭を取得してみます。</p>
+<p>これは、<code>ofxCvContourFinder</code> オブジェクトを使うことで実現できます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvColorImage</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayImage</span><span class="p">;</span>     <span class="c1">// カメラ画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayBg</span><span class="p">;</span>        <span class="c1">// 背景画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayDiff</span><span class="p">;</span>      <span class="c1">// 差分画像
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvContourFinder</span> <span class="n">contourFinder</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bLearnBackground</span><span class="p">;</span>             <span class="c1">// true の時に、背景画像を設定する
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">threshold</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">grayImage</span> <span class="o">=</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">bLearnBackground</span> <span class="o">==</span> <span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">grayBg</span> <span class="o">=</span> <span class="n">grayImage</span><span class="p">;</span>        <span class="c1">// 現在のカメラ画像を背景画像にする
+</span></span></span><span class="line"><span class="cl">            <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">absDiff</span><span class="p">(</span><span class="n">grayBg</span><span class="p">,</span> <span class="n">grayImage</span><span class="p">);</span>    <span class="c1">// 差分を計算
+</span></span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">threshold</span><span class="p">);</span>          <span class="c1">// 二値化。threshold 以上 -&gt; 白(255)、threshold 未満 -&gt; 黒(0)
+</span></span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">contourFinder</span><span class="p">.</span><span class="n">findContours</span><span class="p">(</span><span class="n">grayDiff</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="p">(</span><span class="mi">320</span><span class="o">*</span><span class="mi">240</span><span class="p">)</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">contourFinder</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>contourFinder.findContours(grayDiff, 20, (320*240)/3, 10, true);</code> の引数は以下です。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">findContours</span><span class="p">(</span><span class="n">ofxCvGrayscaleImage</span> <span class="o">&amp;</span><span class="n">input</span><span class="p">,</span>    <span class="c1">// input: 入力の ofxCvGrayscaleImage オブジェクト
+</span></span></span><span class="line"><span class="cl">             <span class="kt">int</span> <span class="n">minArea</span><span class="p">,</span>    <span class="c1">//minArea: 最小エリア
+</span></span></span><span class="line"><span class="cl">             <span class="kt">int</span> <span class="n">maxArea</span><span class="p">,</span>    <span class="c1">//maxArea: 最大エリア
+</span></span></span><span class="line"><span class="cl">             <span class="kt">int</span> <span class="n">nConsidered</span><span class="p">,</span>    <span class="c1">// nConsidered: 検出する blob の最大数
+</span></span></span><span class="line"><span class="cl">             <span class="kt">bool</span> <span class="n">bFindHoles</span><span class="p">,</span>    <span class="c1">// bFindHoles: 穴を検出するかどうか
+</span></span></span><span class="line"><span class="cl">             <span class="kt">bool</span> <span class="n">bUseApproximation</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span></span></span></code></pre></div></figure>
+<p><a href="https://openframeworks.cc/documentation/ofxOpenCv/ofxCvContourFinder/#show_findContours">https://openframeworks.cc/documentation/ofxOpenCv/ofxCvContourFinder/#show_findContours</a></p>
+<hr>
+<h2 id="取得した輪郭の表示">取得した輪郭の表示</h2>
+<p>さきほどの輪郭を表示するところ <code>contourFinder.draw(360, 540);</code> について、個別の「blob」を取得し、表示してみます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// contourFinder.draw(360, 540);
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">nBlobs</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>    <span class="c1">// それぞれの blob を表示
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">hole</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 穴であることを表示
+</span></span></span><span class="line"><span class="cl">            <span class="n">ofDrawBitmapString</span><span class="p">(</span><span class="s">&#34;hole&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">x</span> <span class="o">+</span> <span class="mi">360</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">y</span> <span class="o">+</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="動画ファイルへの対応">動画ファイルへの対応</h2>
+<p>カメラだけでなく動画にも対応できるようにします。</p>
+<p class="file"><a href="../../../lectures/openframeworks/opencv/fingers.mov" download="fingers.mov"><span>fingers.mov</span></a><small>サンプルの動画ファイル</small></p>
+
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxOpenCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// #define _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>    <span class="c1">// カメラの場合
+</span></span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofVideoPlayer</span> <span class="n">vidPlayer</span><span class="p">;</span>    <span class="c1">// 動画ファイルの場合
+</span></span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvColorImage</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayImage</span><span class="p">;</span>     <span class="c1">// カメラ画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayBg</span><span class="p">;</span>        <span class="c1">// 背景画像
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofxCvGrayscaleImage</span> <span class="n">grayDiff</span><span class="p">;</span>      <span class="c1">// 差分画像
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxCvContourFinder</span> <span class="n">contourFinder</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bLearnBackground</span><span class="p">;</span>             <span class="c1">// true の時に、背景画像を設定する
+</span></span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">threshold</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>        <span class="c1">// 開発中のログ出力を有効にする。
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;fingers.mov&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">setLoopState</span><span class="p">(</span><span class="n">OF_LOOP_NORMAL</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">threshold</span> <span class="o">=</span> <span class="mi">80</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidPlayer</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">colorImg</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidPlayer</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">grayImage</span> <span class="o">=</span> <span class="n">colorImg</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">bLearnBackground</span> <span class="o">==</span> <span class="nb">true</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">grayBg</span> <span class="o">=</span> <span class="n">grayImage</span><span class="p">;</span>        <span class="c1">// 現在のカメラ画像を背景画像にする
+</span></span></span><span class="line"><span class="cl">            <span class="n">bLearnBackground</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">absDiff</span><span class="p">(</span><span class="n">grayBg</span><span class="p">,</span> <span class="n">grayImage</span><span class="p">);</span>    <span class="c1">// 差分を計算
+</span></span></span><span class="line"><span class="cl">        <span class="n">grayDiff</span><span class="p">.</span><span class="n">threshold</span><span class="p">(</span><span class="n">threshold</span><span class="p">);</span>          <span class="c1">// 二値化。threshold 以上 -&gt; 白(255)、threshold 未満 -&gt; 黒(0)
+</span></span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">contourFinder</span><span class="p">.</span><span class="n">findContours</span><span class="p">(</span><span class="n">grayDiff</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="p">(</span><span class="mi">320</span><span class="o">*</span><span class="mi">240</span><span class="p">)</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// contourFinder.draw(360, 540);
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">nBlobs</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>    <span class="c1">// それぞれの blob を表示
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">hole</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 穴であることを表示
+</span></span></span><span class="line"><span class="cl">            <span class="n">ofDrawBitmapString</span><span class="p">(</span><span class="s">&#34;hole&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">x</span> <span class="o">+</span> <span class="mi">360</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">y</span> <span class="o">+</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="検出情報をテキストで表示">検出情報をテキストで表示</h2>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">colorImg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayImage</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayBg</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">280</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grayDiff</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// contourFinder.draw(360, 540);
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">nBlobs</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">draw</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">540</span><span class="p">);</span>    <span class="c1">// それぞれの blob を表示
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span><span class="p">(</span><span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">hole</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 穴であることを表示
+</span></span></span><span class="line"><span class="cl">            <span class="n">ofDrawBitmapString</span><span class="p">(</span><span class="s">&#34;hole&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">x</span> <span class="o">+</span> <span class="mi">360</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                <span class="n">contourFinder</span><span class="p">.</span><span class="n">blobs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boundingRect</span><span class="p">.</span><span class="n">getCenter</span><span class="p">().</span><span class="n">y</span> <span class="o">+</span> <span class="mi">540</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">stringstream</span> <span class="n">reportStr</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">reportStr</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;bg subtraction and blob detection&#34;</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span>
+</span></span><span class="line"><span class="cl">        <span class="o">&lt;&lt;</span> <span class="s">&#34;press &#39; &#39; to capture bg&#34;</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span>
+</span></span><span class="line"><span class="cl">        <span class="o">&lt;&lt;</span> <span class="s">&#34;threshold &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">threshold</span> <span class="o">&lt;&lt;</span> <span class="s">&#34; (press: +/-)&#34;</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span>
+</span></span><span class="line"><span class="cl">        <span class="o">&lt;&lt;</span> <span class="s">&#34;num blobs found &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">contourFinder</span><span class="p">.</span><span class="n">nBlobs</span> <span class="o">&lt;&lt;</span> <span class="s">&#34;, fps: &#34;</span> <span class="o">&lt;&lt;</span> <span class="n">ofGetFrameRate</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawBitmapString</span><span class="p">(</span><span class="n">reportStr</span><span class="p">.</span><span class="n">str</span><span class="p">(),</span> <span class="mi">720</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="おまけその他のサンプルプログラム">おまけ：その他のサンプルプログラム</h2>
+<p><code>ofxCv</code> アドオンには、いろんなサンプルコードが入っています。</p>
+<h3 id="動かし方">動かし方</h3>
+<p>空のプロジェクトを作成し、<code>addons/ofxCv/example-*</code> ディレクトリにあるファイルの内容を追加すれば動くと思います。</p>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/shader-2/" rel="prev"><small>前</small>Shader（その２）</a></span><span><a href="../../../lectures/openframeworks/blur-and-edges/" rel="next"><small>次</small>ブラーとエッジ検出</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

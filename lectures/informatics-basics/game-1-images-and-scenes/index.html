@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム制作資料１．画像とシーン | 松山研究室</title>
+<meta name="description" content="画像の表示、および、ゲーム制作に関するトピックをあつかいます。 画像を表示する プログラム まずは、下記のプログラム「ShowImage」を作成してください。 これは、画像ファイル “sample.png” を読み込んで…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/informatics-basics/game-1-images-and-scenes/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/informatics-basics/game-1-images-and-scenes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="ゲーム制作資料１．画像とシーン">
+<meta property="og:description" content="画像の表示、および、ゲーム制作に関するトピックをあつかいます。 画像を表示する プログラム まずは、下記のプログラム「ShowImage」を作成してください。 これは、画像ファイル “sample.png” を読み込んで…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/informatics-basics/">情報学基礎</a></li><li class="here" aria-current="page">ゲーム制作資料１．画像とシーン</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>ゲーム制作資料１．画像とシーン</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#画像を表示する">画像を表示する</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#関数-image-の引数">関数 image() の引数</a></li>
+    <li><a href="#画像フォーマット">画像フォーマット</a></li>
+    <li><a href="#ゲーム制作に関するトピック">ゲーム制作に関するトピック</a></li>
+    <li><a href="#シーンを切り替える">シーンを切り替える</a></li>
+    <li><a href="#制限時間のあるゲーム">制限時間のあるゲーム</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>画像の表示、および、ゲーム制作に関するトピックをあつかいます。</p>
+<hr>
+<h2 id="画像を表示する">画像を表示する</h2>
+<h4 id="プログラム">プログラム</h4>
+<p>まずは、下記のプログラム「ShowImage」を作成してください。<br>
+これは、画像ファイル “sample.png” を読み込んで表示させるプログラムです。</p>
+<figure class="code"><figcaption>ShowImage.pde</figcaption><div class="highlight" caption="ShowImage.pde"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">PImage</span><span class="w"> </span><span class="n">img</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">size</span><span class="p">(</span><span class="n">600</span><span class="p">,</span><span class="n">400</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">img</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="s">&#34;sample.png&#34;</span><span class="p">);</span><span class="w">  </span><span class="c1">// 画像ファイルを読み込む</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">image</span><span class="p">(</span><span class="n">img</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<h4 id="画像の配置">画像の配置</h4>
+<p>画像ファイル「sample.png」を配置します。</p>
+<div class="cols">
+<div class="col" style="flex-grow:125">
+<ol>
+<li>画像ファイル「sample.png」を用意する。右の画像をダウンロードしてもOKです。</li>
+<li>「ShowImage」ディレクトリの中に、「data」という名前のディレクトリを作成する。</li>
+<li>「data」ディレクトリの中に、「sample.png」ファイルを配置する。</li>
+</ol>
+</div>
+<div class="col" style="flex-grow:43.8">
+<figure class="img" style="--w:192px;--r:1">
+<a class="zoom" href="../../../lectures/informatics-basics/game-1-images-and-scenes/sample.png"><img src="../../../lectures/informatics-basics/game-1-images-and-scenes/sample.png" width="256" height="256" alt="" loading="lazy" decoding="async"></a><figcaption>sample.png</figcaption></figure>
+</div>
+</div>
+<h4 id="ディレクトリ構造">ディレクトリ構造</h4>
+<p>結果的に、以下のようなディレクトリ構造になります。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">ShowImage</span><span class="o">/</span>
+</span></span><span class="line"><span class="cl"><span class="err">├──</span> <span class="nx">ShowImage</span><span class="p">.</span><span class="nx">pde</span>
+</span></span><span class="line"><span class="cl"><span class="err">└──</span> <span class="nx">data</span><span class="o">/</span>
+</span></span><span class="line"><span class="cl">    <span class="err">└──</span> <span class="nx">sample</span><span class="p">.</span><span class="nx">png</span></span></span></code></pre></div></figure>
+<p>Processingは自動的に「data」ディレクトリ内にあるファイルを探します。</p>
+<hr>
+<h2 id="関数-image-の引数">関数 image() の引数</h2>
+<div class="cols">
+<div class="col">
+<p>（１）マウスの位置に画像を表示</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">PImage</span><span class="w"> </span><span class="n">img</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">size</span><span class="p">(</span><span class="n">600</span><span class="p">,</span><span class="n">400</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">img</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="s">&#34;sample.png&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">background</span><span class="p">(</span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">image</span><span class="p">(</span><span class="n">img</span><span class="p">,</span><span class="w"> </span><span class="n">mouseX</span><span class="p">,</span><span class="w"> </span><span class="n">mouseY</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<p>（２）画像のサイズを 100 x 100 に</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">PImage</span><span class="w"> </span><span class="n">img</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">size</span><span class="p">(</span><span class="n">600</span><span class="p">,</span><span class="n">400</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">img</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="s">&#34;sample.png&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">background</span><span class="p">(</span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">image</span><span class="p">(</span><span class="n">img</span><span class="p">,</span><span class="w"> </span><span class="n">mouseX</span><span class="p">,</span><span class="w"> </span><span class="n">mouseY</span><span class="p">,</span><span class="w"> </span><span class="n">100</span><span class="p">,</span><span class="w"> </span><span class="n">100</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<p>関数 <code>image()</code> の使い方は下記です。</p>
+<ul>
+<li><code>image(img, x, y)</code>: 画像の位置 <code>(x, y)</code> を指定</li>
+<li><code>image(img, x, y, w, h)</code>: 画像の位置 <code>(x, y)</code> と大きさ <code>(w, h)</code> を指定</li>
+</ul>
+<h2 id="画像フォーマット">画像フォーマット</h2>
+<p><a href="https://processing.org/reference/image_.html">Processingでは、GIF（.fig）、JPEG（.jpeg）、PNG（.png）の画像ファイルを扱うことができます。</a></p>
+<hr>
+<h2 id="ゲーム制作に関するトピック">ゲーム制作に関するトピック</h2>
+<p>Procesingでゲームを制作する際によく使われる手法を紹介します。</p>
+<ul>
+<li>タイトル画面 → ゲームシーン → ゲームオーバー画面 のようにシーンを切り替える方法</li>
+<li>制限時間のあるゲームを作るための基本的な枠組み</li>
+</ul>
+<hr>
+<h2 id="シーンを切り替える">シーンを切り替える</h2>
+<p><code>int</code> 型の変数 <code>scene</code> を使って、シーンの切り替えを表現してみます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">PFont</span><span class="w"> </span><span class="n">font</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">int</span><span class="w"> </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// 0: タイトル画面, 1: ゲームシーン, 2: ゲームオーバー</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">size</span><span class="p">(</span><span class="n">600</span><span class="p">,</span><span class="w"> </span><span class="n">400</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">createFont</span><span class="p">(</span><span class="s">&#34;Noto Sans CJK JP&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">32</span><span class="p">);</span><span class="w">  </span><span class="c1">// フォントを選択</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textFont</span><span class="p">(</span><span class="n">font</span><span class="p">);</span><span class="w">  </span><span class="c1">// 表示に使うフォントに指定</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">background</span><span class="p">(</span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawTitle</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawGame</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawGameOver</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawTitle</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;タイトル画面\nクリックで開始&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawGame</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">100</span><span class="p">,</span><span class="w"> </span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;ゲーム中\nクリックでゲームオーバー&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawGameOver</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">255</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;ゲームオーバー\nクリックでタイトルへ&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">mousePressed</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// タイトル → ゲーム</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">2</span><span class="p">;</span><span class="w">  </span><span class="c1">// ゲーム → ゲームオーバー</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// ゲームオーバー → タイトル</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="制限時間のあるゲーム">制限時間のあるゲーム</h2>
+<p>制限時間のあるゲームの枠組みプログラムです。この例の制限時間は10秒です。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">PFont</span><span class="w"> </span><span class="n">font</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">int</span><span class="w"> </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w">        </span><span class="c1">// 0: タイトル, 1: ゲーム, 2: ゲームオーバー</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">int</span><span class="w"> </span><span class="n">gameStartTime</span><span class="p">;</span><span class="w">    </span><span class="c1">// ゲーム開始時の時刻（ミリ秒単位）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">size</span><span class="p">(</span><span class="n">600</span><span class="p">,</span><span class="w"> </span><span class="n">400</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">createFont</span><span class="p">(</span><span class="s">&#34;Noto Sans CJK JP&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">32</span><span class="p">);</span><span class="w">  </span><span class="c1">// フォントを選択</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textFont</span><span class="p">(</span><span class="n">font</span><span class="p">);</span><span class="w">  </span><span class="c1">// 表示に使うフォントに指定</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">draw</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">background</span><span class="p">(</span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawTitle</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawGame</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">drawGameOver</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawTitle</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;タイトル画面\nクリックで開始&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawGame</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">elapsedTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">gameStartTime</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">1000</span><span class="p">;</span><span class="w">  </span><span class="c1">// 経過秒数</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">remainingTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">10</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">elapsedTime</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">100</span><span class="p">,</span><span class="w"> </span><span class="n">255</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;ゲーム中&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">40</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;残り時間: &#34;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">remainingTime</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&#34; 秒&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">20</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">remainingTime</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">2</span><span class="p">;</span><span class="w">  </span><span class="c1">// ゲームオーバー画面へ</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">drawGameOver</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">fill</span><span class="p">(</span><span class="n">255</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">,</span><span class="w"> </span><span class="n">0</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textSize</span><span class="p">(</span><span class="n">32</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">textAlign</span><span class="p">(</span><span class="n">CENTER</span><span class="p">,</span><span class="w"> </span><span class="n">CENTER</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">text</span><span class="p">(</span><span class="s">&#34;ゲームオーバー\nクリックでタイトルへ&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="o">/</span><span class="n">2</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="o">/</span><span class="n">2</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">mousePressed</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">1</span><span class="p">;</span><span class="w">              </span><span class="c1">// タイトル → ゲーム</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">gameStartTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span><span class="w">  </span><span class="c1">// 開始時刻を記録</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scene</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// ゲームオーバー → タイトル</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>millis()</code> を使うと実行開始からの時間をミリ秒単位で取得することができます。</p>
+<p>これを使って、ゲーム開始時の時間を <code>gameStartTime</code> に記録し、ゲーム中に <code>(millis() - gameStartTime) / 1000</code> を計算して、経過時間を秒単位で表現することができます。</p>
+<hr>
+
+</div>
+</div>
+<nav class="pager" aria-label="情報学基礎"><span><a href="../../../lectures/informatics-basics/09-functions/" rel="prev"><small>前</small>９．関数</a></span><span><a href="../../../lectures/informatics-basics/game-2-classes/" rel="next"><small>次</small>ゲーム制作資料２．クラス</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D メッシュの形状操作 | 松山研究室</title>
+<meta name="description" content="3D メッシュを動かす方法をみてゆきます。 プロジェクト名は noiseWave3D とします。 平面メッシュの変形アニメーション 平面プリミティブからメッシュを取得して、それを変形させてゆきます。 メッシュオブジェクト…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/3d-mesh/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/3d-mesh/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="3D メッシュの形状操作">
+<meta property="og:description" content="3D メッシュを動かす方法をみてゆきます。 プロジェクト名は noiseWave3D とします。 平面メッシュの変形アニメーション 平面プリミティブからメッシュを取得して、それを変形させてゆきます。 メッシュオブジェクト…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">3D メッシュの形状操作</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>3D メッシュの形状操作</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#平面メッシュの変形アニメーション">平面メッシュの変形アニメーション</a></li>
+    <li><a href="#メッシュオブジェクトの作成">メッシュオブジェクトの作成</a></li>
+    <li><a href="#メッシュをランダムに変形させる">メッシュをランダムに変形させる</a></li>
+    <li><a href="#サイン波でメッシュを波っぽくアニメーション">サイン波でメッシュを波っぽくアニメーション</a></li>
+    <li><a href="#ノイズを使ってアニメーション">ノイズを使ってアニメーション</a></li>
+    <li><a href="#球メッシュの変形アニメーション">球メッシュの変形アニメーション</a></li>
+    <li><a href="#メッシュオブジェクトの作成-1">メッシュオブジェクトの作成</a></li>
+    <li><a href="#ノイズを使ってアニメーション-1">ノイズを使ってアニメーション</a></li>
+    <li><a href="#ライトとマテリアルを作成">ライトとマテリアルを作成</a></li>
+    <li><a href="#カメラからの映像も貼り付ける">カメラからの映像も貼り付ける</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>3D メッシュを動かす方法をみてゆきます。</p>
+<p>プロジェクト名は <code>noiseWave3D</code> とします。</p>
+<figure class="img" style="--w:336px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/3d-mesh/noisewave3dplane_hu_8a686e2260f305f8.webp"><img src="../../../lectures/openframeworks/3d-mesh/noisewave3dplane_hu_a6c117900fbb3ed3.webp" srcset="../../../lectures/openframeworks/3d-mesh/noisewave3dplane_hu_42489ebb906b1436.webp 480w, ../../../lectures/openframeworks/3d-mesh/noisewave3dplane_hu_2b6bf8886b89be06.webp 960w, ../../../lectures/openframeworks/3d-mesh/noisewave3dplane_hu_a6c117900fbb3ed3.webp 1600w" sizes="(max-width: 600px) 92vw, 336px" width="2000" height="1599" alt="3D メッシュの形状操作の画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="平面メッシュの変形アニメーション">平面メッシュの変形アニメーション</h2>
+<p>平面プリミティブからメッシュを取得して、それを変形させてゆきます。</p>
+<hr>
+<h2 id="メッシュオブジェクトの作成">メッシュオブジェクトの作成</h2>
+<p><code>ofMesh</code> オブジェクトを使って、平面プリミティブからメッシュを抽出します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofMesh</span> <span class="n">mesh</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">cam</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>そして、平面プリミティブから抽出されたメッシュをワイヤーフレームで描画します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 平面プリミティブからメッシュを抽出
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofPlanePrimitive</span> <span class="n">plane</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span> <span class="o">=</span> <span class="n">plane</span><span class="p">.</span><span class="n">getMesh</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofRotateXDeg</span><span class="p">(</span><span class="o">-</span><span class="mi">60</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="メッシュをランダムに変形させる">メッシュをランダムに変形させる</h2>
+<p>メッシュをランダムに変形させることでアニメーションさせます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 平面プリミティブからメッシュを抽出
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofPlanePrimitive</span> <span class="n">plane</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span> <span class="o">=</span> <span class="n">plane</span><span class="p">.</span><span class="n">getMesh</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// ランダムに変形
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">().</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">()[</span><span class="n">i</span><span class="p">];</span>    <span class="c1">// i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">        <span class="n">pos</span><span class="p">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="o">-</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">);</span>                <span class="c1">// z座標をランダムな値にする
+</span></span></span><span class="line"><span class="cl">        <span class="n">mesh</span><span class="p">.</span><span class="n">setVertex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">pos</span><span class="p">);</span>                   <span class="c1">// ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofRotateXDeg</span><span class="p">(</span><span class="o">-</span><span class="mi">60</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="サイン波でメッシュを波っぽくアニメーション">サイン波でメッシュを波っぽくアニメーション</h2>
+<p>ランダムではなく、サイン波を使ってアニメーションさせてみます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// // ランダムに変形
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// for(int i=0; i&lt;mesh.getVertices().size(); i++) {
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     glm::vec3 pos = mesh.getVertices()[i];    // i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     pos.z = ofRandom(-16, 16);                // z座標をランダムな値にする
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     mesh.setVertex(i, pos);                   // ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// }
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// サイン波
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">().</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">()[</span><span class="n">i</span><span class="p">];</span>                           <span class="c1">// i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">z</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">pos</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.02</span> <span class="o">+</span> <span class="n">ofGetElapsedTimef</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">50</span><span class="p">;</span>    <span class="c1">// 頂点のx座標と経過時間を使ってアニメーション
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// z += sin(pos.y * 0.01 + ofGetElapsedTimef() * 0.7) * 30;      // ↑に加えて、頂点のy座標も使う。コメントを外してみよう
+</span></span></span><span class="line"><span class="cl">        <span class="n">pos</span><span class="p">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">z</span><span class="p">;</span>                                                       <span class="c1">// 頂点位置座標を更新
+</span></span></span><span class="line"><span class="cl">        <span class="n">mesh</span><span class="p">.</span><span class="n">setVertex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">pos</span><span class="p">);</span>                                          <span class="c1">// ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="ノイズを使ってアニメーション">ノイズを使ってアニメーション</h2>
+<p>ノイズを使ってメッシュの頂点を動かします。ノイズとランダムは違うので注意。</p>
+<p>openFrameworks で提供している <code>ofNoise()</code> は<a href="https://www.google.com/search?q=%E3%83%91%E3%83%BC%E3%83%AA%E3%83%B3%E3%83%8E%E3%82%A4%E3%82%BA">パーリンノイズ</a>と（正しくは改良パーリンノイズ）よばれるノイズです。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// // ランダムに変形
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// for(int i=0; i&lt;mesh.getVertices().size(); i++) {
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     glm::vec3 pos = mesh.getVertices()[i];    // i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     pos.z = ofRandom(-16, 16);                // z座標をランダムな値にする
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     mesh.setVertex(i, pos);                   // ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// }
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// // サイン波
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// for(int i=0; i&lt;mesh.getVertices().size(); i++) {
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     glm::vec3 pos = mesh.getVertices()[i];                           // i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     float z = sin(pos.x * 0.02 + ofGetElapsedTimef() * 0.5) * 50;    // 頂点のx座標と経過時間を使ってアニメーション
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     // z += sin(pos.y * 0.01 + ofGetElapsedTimef() * 0.7) * 30;      // ↑に加えて、頂点のy座標も使う。コメントを外してみよう
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     pos.z = z;                                                       // 頂点位置座標を更新
+</span></span></span><span class="line"><span class="cl">    <span class="c1">//     mesh.setVertex(i, pos);                                          // ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// }
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// ノイズ
+</span></span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">().</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">()[</span><span class="n">i</span><span class="p">];</span>                                               <span class="c1">// i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">        <span class="n">pos</span><span class="p">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">ofNoise</span><span class="p">(</span><span class="n">pos</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">pos</span><span class="p">.</span><span class="n">y</span> <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">250</span><span class="p">;</span>    <span class="c1">// z座標をノイズの値とする
+</span></span></span><span class="line"><span class="cl">        <span class="n">mesh</span><span class="p">.</span><span class="n">setVertex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">pos</span><span class="p">);</span>                                                              <span class="c1">// ↑をi番目の頂点位置とする
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="球メッシュの変形アニメーション">球メッシュの変形アニメーション</h2>
+<p>球プリミティブからメッシュを取得して、それを変形させてゆきます。</p>
+<figure class="img" style="--w:336px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/3d-mesh/noisewave3dsphere_hu_e63437210c0fa0a2.webp"><img src="../../../lectures/openframeworks/3d-mesh/noisewave3dsphere_hu_60f7bcea02cc05c6.webp" srcset="../../../lectures/openframeworks/3d-mesh/noisewave3dsphere_hu_a49627c94b218c71.webp 480w, ../../../lectures/openframeworks/3d-mesh/noisewave3dsphere_hu_ff885b61def40c2b.webp 960w, ../../../lectures/openframeworks/3d-mesh/noisewave3dsphere_hu_60f7bcea02cc05c6.webp 1600w" sizes="(max-width: 600px) 92vw, 336px" width="2000" height="1599" alt="3D メッシュの形状操作の画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="メッシュオブジェクトの作成-1">メッシュオブジェクトの作成</h2>
+<p>平面メッシュのときに使用した <code>ofMesh</code> と <code>ofEasyCam</code> をそのまま使い回すので、ofApp.h ヘッダファイルに変更はありません。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofMesh</span> <span class="n">mesh</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">cam</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 球プリミティブからメッシュを抽出
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSpherePrimitive</span> <span class="n">sphere</span><span class="p">;</span>            <span class="c1">// 球プリミティブの作成方法はいくつかあります。
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofIcoSpherePrimitive sphere;      // この２つを切り替えて動作を観察してみてください。
+</span></span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setRadius</span><span class="p">(</span><span class="mi">128</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setResolution</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span> <span class="o">=</span> <span class="n">sphere</span><span class="p">.</span><span class="n">getMesh</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="ノイズを使ってアニメーション-1">ノイズを使ってアニメーション</h2>
+<p>パーリンノイズを使ってメッシュの頂点を動かします。</p>
+<p>各頂点を、法線方向に沿って動かします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">().</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">()[</span><span class="n">i</span><span class="p">];</span>     <span class="c1">// i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">normal</span> <span class="o">=</span> <span class="n">glm</span><span class="o">::</span><span class="n">normalize</span><span class="p">(</span><span class="n">pos</span><span class="p">);</span>    <span class="c1">// 法線ベクトルを計算
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">noise</span> <span class="o">=</span> <span class="n">ofNoise</span><span class="p">(</span><span class="n">pos</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">pos</span><span class="p">.</span><span class="n">y</span>  <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">pos</span><span class="p">.</span><span class="n">z</span>  <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">);</span>    <span class="c1">// 頂点位置座標と経過時間に応じたノイズの値を取得
+</span></span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">r</span> <span class="o">=</span> <span class="n">ofMap</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="mf">360.0</span><span class="p">);</span>                                                        <span class="c1">// [0, 1]のノイズの値を[180, 360]に変換
+</span></span></span><span class="line"><span class="cl">        <span class="n">mesh</span><span class="p">.</span><span class="n">setVertex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">normal</span> <span class="o">*</span> <span class="n">r</span><span class="p">);</span>                                                                         <span class="c1">// 頂点を、法線方向に r だけ動かす
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="ライトとマテリアルを作成">ライトとマテリアルを作成</h2>
+<p>ワイヤーフレーム表示だけでなく、ライト <code>ofLight</code> とマテリアル <code>ofMaterial</code> を追加して、3DCGっぽい感じにしてみます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofMesh</span> <span class="n">mesh</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">cam</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofLight</span> <span class="n">light</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofMaterial</span> <span class="n">material</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 球プリミティブからメッシュを抽出
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofSpherePrimitive sphere;    // 球プリミティブの作成方法はいくつかあります。
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofIcoSpherePrimitive</span> <span class="n">sphere</span><span class="p">;</span>    <span class="c1">// この２つを切り替えて動作を観察してみてください。
+</span></span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setRadius</span><span class="p">(</span><span class="mi">128</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setResolution</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span> <span class="o">=</span> <span class="n">sphere</span><span class="p">.</span><span class="n">getMesh</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">setDirectional</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">ofVec3f</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">enable</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setEmissiveColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setAmbientColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setDiffuseColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">225</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setSpecularColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setShininess</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEnableDepthTest</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// mesh.drawWireframe();
+</span></span></span><span class="line"><span class="cl">    <span class="n">mesh</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDisableDepthTest</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="カメラからの映像も貼り付ける">カメラからの映像も貼り付ける</h2>
+<p>せっかくなので。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofMesh</span> <span class="n">mesh</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">cam</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofLight</span> <span class="n">light</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofMaterial</span> <span class="n">material</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofVideoGrabber</span> <span class="n">grabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">grabber</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">480</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 球プリミティブからメッシュを抽出
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofSpherePrimitive sphere;    // 球プリミティブの作成方法はいくつかあります。
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofIcoSpherePrimitive</span> <span class="n">sphere</span><span class="p">;</span>    <span class="c1">// この２つを切り替えて動作を観察してみてください。
+</span></span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setRadius</span><span class="p">(</span><span class="mi">128</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">setResolution</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">sphere</span><span class="p">.</span><span class="n">mapTexCoordsFromTexture</span><span class="p">(</span><span class="n">grabber</span><span class="p">.</span><span class="n">getTexture</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">mesh</span> <span class="o">=</span> <span class="n">sphere</span><span class="p">.</span><span class="n">getMesh</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">setDirectional</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">lookAt</span><span class="p">(</span><span class="n">ofVec3f</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">light</span><span class="p">.</span><span class="n">enable</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setEmissiveColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setAmbientColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setDiffuseColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">225</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setSpecularColor</span><span class="p">(</span><span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">setShininess</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">().</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">pos</span> <span class="o">=</span> <span class="n">mesh</span><span class="p">.</span><span class="n">getVertices</span><span class="p">()[</span><span class="n">i</span><span class="p">];</span>     <span class="c1">// i番目の頂点位置座標を取得
+</span></span></span><span class="line"><span class="cl">        <span class="n">glm</span><span class="o">::</span><span class="n">vec3</span> <span class="n">normal</span> <span class="o">=</span> <span class="n">glm</span><span class="o">::</span><span class="n">normalize</span><span class="p">(</span><span class="n">pos</span><span class="p">);</span>    <span class="c1">// 法線ベクトルを計算
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">noise</span> <span class="o">=</span> <span class="n">ofNoise</span><span class="p">(</span><span class="n">pos</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">pos</span><span class="p">.</span><span class="n">y</span>  <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">pos</span><span class="p">.</span><span class="n">z</span>  <span class="o">*</span> <span class="mf">0.0025</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">);</span>    <span class="c1">// 頂点位置座標と経過時間に応じたノイズの値を取得
+</span></span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">r</span> <span class="o">=</span> <span class="n">ofMap</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="mf">360.0</span><span class="p">);</span>                                                        <span class="c1">// [0, 1]のノイズの値を[180, 360]に変換
+</span></span></span><span class="line"><span class="cl">        <span class="n">mesh</span><span class="p">.</span><span class="n">setVertex</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">normal</span> <span class="o">*</span> <span class="n">r</span><span class="p">);</span>                                                                         <span class="c1">// 頂点を、法線方向に r だけ動かす
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">grabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEnableDepthTest</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grabber</span><span class="p">.</span><span class="n">getTexture</span><span class="p">().</span><span class="n">bind</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// mesh.drawWireframe();
+</span></span></span><span class="line"><span class="cl">    <span class="n">mesh</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">material</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">grabber</span><span class="p">.</span><span class="n">getTexture</span><span class="p">().</span><span class="n">unbind</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">cam</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDisableDepthTest</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/3d-graphics/" rel="prev"><small>前</small>3次元グラフィックス</a></span><span><a href="../../../lectures/openframeworks/shader-1/" rel="next"><small>次</small>Shader（その１）</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

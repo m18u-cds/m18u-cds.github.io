@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2次元グラフィックス（その１） | 松山研究室</title>
+<meta name="description" content="基本的な2次元図形の描き方を紹介します。 プロジェクト名は graphics2D_01 とします。 参考ファイル： ofApp.h ofApp.cpp 以下、ofApp::draw()とofApp::setup() の違…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/2d-graphics-1/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/2d-graphics-1/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="2次元グラフィックス（その１）">
+<meta property="og:description" content="基本的な2次元図形の描き方を紹介します。 プロジェクト名は graphics2D_01 とします。 参考ファイル： ofApp.h ofApp.cpp 以下、ofApp::draw()とofApp::setup() の違…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">2次元グラフィックス（その１）</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>2次元グラフィックス（その１）</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#線分を描く">線分を描く</a></li>
+    <li><a href="#長方形を描く">長方形を描く</a></li>
+    <li><a href="#円を描く">円を描く</a></li>
+    <li><a href="#円の解像度を設定する">円の解像度を設定する</a></li>
+    <li><a href="#楕円を描く">楕円を描く</a></li>
+    <li><a href="#三角形を描く">三角形を描く</a></li>
+    <li><a href="#色を設定する">色を設定する</a></li>
+    <li><a href="#背景色を設定する">背景色を設定する</a></li>
+    <li><a href="#描画色を設定する">描画色を設定する</a></li>
+    <li><a href="#半透明な色を設定する">半透明な色を設定する</a></li>
+    <li><a href="#マウスの位置座標">マウスの位置座標</a></li>
+    <li><a href="#ウィンドウの幅と高さ">ウィンドウの幅と高さ</a></li>
+    <li><a href="#文字列の表示">文字列の表示</a></li>
+    <li><a href="#ウィンドウのタイトル">ウィンドウのタイトル</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>基本的な2次元図形の描き方を紹介します。</p>
+<p>プロジェクト名は <code>graphics2D_01</code> とします。</p>
+<p><strong>参考ファイル：</strong></p>
+<p class="file"><a href="../../../lectures/openframeworks/2d-graphics-1/ofApp.h" download="ofApp.h"><span>ofApp.h</span></a></p>
+
+<p class="file"><a href="../../../lectures/openframeworks/2d-graphics-1/ofApp.cpp" download="ofApp.cpp"><span>ofApp.cpp</span></a></p>
+
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/2d-graphics-1/primitives_hu_dd9701a4bc13dd30.webp"><img src="../../../lectures/openframeworks/2d-graphics-1/primitives_hu_919d95d58f32ea4e.webp" srcset="../../../lectures/openframeworks/2d-graphics-1/primitives_hu_335e6735e6143bf2.webp 480w, ../../../lectures/openframeworks/2d-graphics-1/primitives_hu_8c7ab3a009e06c1e.webp 960w, ../../../lectures/openframeworks/2d-graphics-1/primitives_hu_919d95d58f32ea4e.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="2次元グラフィックス（その１）の画像" loading="lazy" decoding="async"></a></figure><p>以下、<code>ofApp::draw()</code>と<code>ofApp::setup()</code> の違いに注意してください。</p>
+<hr>
+<h2 id="線分を描く">線分を描く</h2>
+<p>関数<code>ofDrawLine()</code> を使うと、線分を描くことができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawLine</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">);</span>    <span class="c1">// 線分を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawLine(float x1, float y1, float x2, float y2);</code></p>
+<p>2つの点<code>(x1, y1), (x2, y2)</code>を結ぶ線分を描くことができます。</p>
+<h2 id="長方形を描く">長方形を描く</h2>
+<p>関数<code>ofDrawRectangle()</code> を使うと、長方形を描くことができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawRectangle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// 長方形を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawRectangle(float x, float y, float w, float h);</code></p>
+<p>左上の点の位置が<code>(x, y)</code>で、幅<code>w</code>、高さ<code>h</code>の長方形を描くことができます。</p>
+<h2 id="円を描く">円を描く</h2>
+<p>関数<code>ofDrawCircle()</code> を使うと、円を描くことができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawCircle(float x, float y, float radius);</code></p>
+<p>中心の位置が<code>(x, y)</code>、半径<code>radius</code>の円を描くことができます。</p>
+<h2 id="円の解像度を設定する">円の解像度を設定する</h2>
+<p>関数<code>ofSetCircleResolution()</code> を使うと、円の解像度を設定することができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetCircleResolution</span><span class="p">(</span><span class="mi">64</span><span class="p">);</span>    <span class="c1">// 円の解像度を設定
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofSetCircleResolution(int res);</code></p>
+<p>円の解像度を<code>res</code>で指定します。</p>
+<h2 id="楕円を描く">楕円を描く</h2>
+<p>関数<code>ofDrawEllipse()</code> を使うと、楕円を描くことができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawEllipse</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// 楕円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawEllipse(float x, float y, float width, float height);</code></p>
+<p>中心の位置が<code>(x, y)</code>、幅<code>width</code>、高さ<code>height</code>の楕円を描くことができます。</p>
+<h2 id="三角形を描く">三角形を描く</h2>
+<p>関数<code>ofDrawTriangle()</code> を使うと、三角形を描くことができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawTriangle</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">750</span><span class="p">,</span> <span class="mi">300</span><span class="p">);</span>    <span class="c1">// 三角形を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawTriangle(float x1, float y1, float x2, float y2, float x3, float y3);</code></p>
+<p>3点<code>(x1, y1), (x2, y2), (x3, y3)</code>を結ぶ三角形を描くことができます。</p>
+<hr>
+<h2 id="色を設定する">色を設定する</h2>
+<p>色をつけて図形を描画する方法をみてゆきます。</p>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/2d-graphics-1/setcolor_hu_bf3aa4c35354df84.webp"><img src="../../../lectures/openframeworks/2d-graphics-1/setcolor_hu_38003e245e53a236.webp" srcset="../../../lectures/openframeworks/2d-graphics-1/setcolor_hu_52e0092f90922f5e.webp 480w, ../../../lectures/openframeworks/2d-graphics-1/setcolor_hu_47ddf1974462d0b5.webp 960w, ../../../lectures/openframeworks/2d-graphics-1/setcolor_hu_38003e245e53a236.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="2次元グラフィックス（その１）の画像" loading="lazy" decoding="async"></a></figure><h2 id="背景色を設定する">背景色を設定する</h2>
+<p>関数<code>ofBackground()</code> を使うと、背景色を設定することができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackground</span><span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">);</span>    <span class="c1">// 背景色を設定
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofBackground(int r, int g, int b);</code></p>
+<p>背景色を<code>r, g, b (0-255)</code>で設定することができます。</p>
+<h2 id="描画色を設定する">描画色を設定する</h2>
+<p>関数<code>ofSetColor()</code> を使うと、描画色を設定することができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">230</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawLine</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">450</span><span class="p">);</span>    <span class="c1">// 線分を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">21</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawRectangle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>    <span class="c1">// 長方形を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">135</span><span class="p">,</span> <span class="mi">206</span><span class="p">,</span> <span class="mi">250</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="mi">550</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">160</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawEllipse</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>    <span class="c1">// 楕円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawTriangle</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span>    <span class="c1">// 三角形を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofSetColor(int r, int g, int b);</code></p>
+<p>描画色を<code>r, g, b (0-255)</code>で設定することができます。</p>
+<h2 id="半透明な色を設定する">半透明な色を設定する</h2>
+<p>関数<code>ofSetColor()</code> は、半透明な色の表現もできます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofEnableAlphaBlending</span><span class="p">();</span>    <span class="c1">// アルファブレンディングを有効にする
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">127</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawLine</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">450</span><span class="p">);</span>    <span class="c1">// 線分を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">127</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawRectangle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>    <span class="c1">// 長方形を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">135</span><span class="p">,</span> <span class="mi">206</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">127</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="mi">550</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">160</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">127</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawEllipse</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>    <span class="c1">// 楕円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">127</span><span class="p">);</span>    <span class="c1">// 描画色を設定
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawTriangle</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">500</span><span class="p">);</span>    <span class="c1">// 三角形を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofSetColor(int r, int g, int b, int a);</code></p>
+<p>描画色を<code>r, g, b, a (0-255)</code>で指定できます。<code>a</code>は不透明度。</p>
+<hr>
+<h2 id="マウスの位置座標">マウスの位置座標</h2>
+<p>マウスの位置座標は、変数<code>mouseX</code>と<code>mouseY</code>に格納されています。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// マウスの位置が中心の円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="ウィンドウの幅と高さ">ウィンドウの幅と高さ</h2>
+<p>ウィンドウの幅と高さは、<code>ofGetWidth()</code>と<code>ofGetHeight()</code>で取得できます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofNoFill</span><span class="p">();</span>    <span class="c1">// 塗りつぶしなし
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// ウィンドウの中央に円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth()/2, ofGetHeight()/2, min(ofGetWidth(), ofGetHeight())/4);
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">fmin</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">())</span><span class="o">/</span><span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawLine</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawLine</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">(),</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofFill</span><span class="p">();</span>    <span class="c1">// 塗りつぶしありに戻す
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="文字列の表示">文字列の表示</h2>
+<p>関数<code>ofDrawBitmapString()</code> を使うと、文字列を描画することができます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawBitmapString</span><span class="p">(</span><span class="s">&#34;Hello World!&#34;</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>void ofDrawBitmapString(const T &amp;testString, float x, float y);</code></p>
+<p>位置<code>(x, y)</code>に<code>textString</code>の文字列を描画する。</p>
+<p><code>ofDrawBitmapString()</code>では、サイズの指定はできません。フォントやサイズを指定したい場合は、<code>ofTrueTypeFont</code>を使えば実現できるのですが、ここでは説明は省略します。</p>
+<hr>
+<h2 id="ウィンドウのタイトル">ウィンドウのタイトル</h2>
+<p>関数<code>ofSetWindowTitle()</code> で、ウィンドウにタイトルを設定できます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetWindowTitle</span><span class="p">(</span><span class="s">&#34;My Window&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span></span><span><a href="../../../lectures/openframeworks/2d-graphics-2/" rel="next"><small>次</small>2次元グラフィックス（その２）</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

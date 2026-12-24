@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI | 松山研究室</title>
+<meta name="description" content="openFrameworks の GUI についてみてみます。 プロジェクト名は gui とします。 ofxGui アドオンを使用する はじめに、addons.make ファイルに、以下の１行を記述します。…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/gui/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/gui/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="GUI">
+<meta property="og:description" content="openFrameworks の GUI についてみてみます。 プロジェクト名は gui とします。 ofxGui アドオンを使用する はじめに、addons.make ファイルに、以下の１行を記述します。…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">GUI</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>GUI</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#ofxgui-アドオンを使用する">ofxGui アドオンを使用する</a></li>
+    <li><a href="#とりあえず円を描く">とりあえず円を描く</a></li>
+    <li><a href="#パネルオブジェクト">パネルオブジェクト</a></li>
+    <li><a href="#トグルボタン">トグルボタン</a></li>
+    <li><a href="#スライダー">スライダー</a></li>
+    <li><a href="#スライダーその２">スライダーその２</a></li>
+    <li><a href="#カラースライダー">カラースライダー</a></li>
+    <li><a href="#整数スライダー">整数スライダー</a></li>
+    <li><a href="#イベントリスナー">イベントリスナー</a></li>
+    <li><a href="#ボタン">ボタン</a></li>
+    <li><a href="#ボタンにイベントリスナーを紐付ける">ボタンにイベントリスナーを紐付ける</a>
+      <ul>
+        <li><a href="#音声ファイルの配置">音声ファイルの配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#ラベル">ラベル</a></li>
+    <li><a href="#gui-の現在の値を保存する">GUI の現在の値を保存する</a></li>
+    <li><a href="#gui-の表示非表示を切り替える">GUI の表示／非表示を切り替える</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>openFrameworks の GUI についてみてみます。</p>
+<p>プロジェクト名は <code>gui</code> とします。</p>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/gui/guiExample_hu_82ccbded24a4a7ae.webp"><img src="../../../lectures/openframeworks/gui/guiExample_hu_894749cdbec5ef05.webp" srcset="../../../lectures/openframeworks/gui/guiExample_hu_669c4e02806a52e2.webp 480w, ../../../lectures/openframeworks/gui/guiExample_hu_b51de7d6099e66b9.webp 960w, ../../../lectures/openframeworks/gui/guiExample_hu_894749cdbec5ef05.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="GUIの画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="ofxgui-アドオンを使用する">ofxGui アドオンを使用する</h2>
+<p>はじめに、<code>addons.make</code> ファイルに、以下の１行を記述します。</p>
+<figure class="code"><figcaption>addons.make</figcaption><div class="highlight" caption="addons.make"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ofxGui</span></span></span></code></pre></div></figure>
+<p>次に、<code>ofApp.h</code> に、必要なヘッダファイルを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="とりあえず円を描く">とりあえず円を描く</h2>
+<p>とりあえず円を描きます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="パネルオブジェクト">パネルオブジェクト</h2>
+<p>まずは GUI の基盤となるパネルオブジェクトを作成します。</p>
+<p>まずは、<code>ofApp.h</code> ヘッダファイルに <code>ofxPanel</code> オブジェクトを作成します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>初期化と描画も行います。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="トグルボタン">トグルボタン</h2>
+<p><code>ofxToggle</code> オブジェクトを使うと、トグルボタンを作成することができます。</p>
+<p>ここでは、円を塗りつぶすかどうかの選択を、トグルボタンで操作できるようにしてみます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>    <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxToggle</code> オブジェクトの初期化を行い、GUI に追加します。</p>
+<p>そして、トグルボタンの on / off で、円を塗りつぶすかどうかを切り替えます。</p>
+<hr>
+<h2 id="スライダー">スライダー</h2>
+<p>スライダーは、連続的な値を指定するときによく使われます。</p>
+<p><code>ofxFloatSlider</code> オブジェクトを使うと、スライダーを作成することができます。</p>
+<p>ここでは、円の半径（radius）をスライダーで変更できるようにしてみます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, 100);    // 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxFloatSlider</code> オブジェクトの初期化を行い、GUI に追加します。</p>
+<p>そして、円を描くところで、半径を <code>radius</code> の値とします。</p>
+<hr>
+<h2 id="スライダーその２">スライダーその２</h2>
+<p>２次元ベクトルの値の指定には、<code>ofxVec2Slider</code> オブジェクトを使うことができます。</p>
+<p>ここでは、円の中心位置をスライダーで変更できるようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, 100);    // 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxVec2Slider</code> オブジェクトの初期化を行い、GUI に追加します。</p>
+<p>そして、円を描くところで、中心位置を <code>center</code> の値とします。</p>
+<hr>
+<h2 id="カラースライダー">カラースライダー</h2>
+<p>色の指定には、<code>ofxColorSlider</code> オブジェクトを使うことができます。</p>
+<p>このスライダーで色を変更できるようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, 100);    // 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39; &#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">color</span> <span class="o">=</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxColorSlider</code> オブジェクトの初期化を行い、GUI に追加します。</p>
+<p>そして、円を描くところで、塗りつぶしの色を <code>color</code> の値とします。</p>
+<p>ついでに、スペースキーで白色にセットするようにします。</p>
+<hr>
+<h2 id="整数スライダー">整数スライダー</h2>
+<p><code>ofxFloatSlider</code> スライダーは、連続的な値を指定することができます。</p>
+<p>一方で、状況によっては整数だけを指定できるようにしたい時もあり、その場合は <code>ofxIntSlider</code> を使用できます。</p>
+<p>これを使って、「円の分割数」をスライダーで変更できるようにしてみます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetCircleResolution</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxIntSlider</code> オブジェクトの初期化を行い、GUI に追加します。</p>
+<p>そして、<code>update()</code> で、円の分割数を <code>circleResolution</code> の値とします。</p>
+<hr>
+<h2 id="イベントリスナー">イベントリスナー</h2>
+<p>イベントリスナーは、イベントが発生したときに実行する関数を指定するというものです。</p>
+<p>ここでは、整数スライダーの値が変更されたときに、関数を呼び出す方法をみてゆきます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">circleResolution</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">);</span>    <span class="c1">// 値が変更されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofSetCircleResolution(circleResolution);
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">)</span> <span class="p">{</span>    <span class="c1">// 値の変更が行われたときに呼ばれる
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofSetCircleResolution</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxIntSlider</code> オブジェクトのインスタンスである <code>circleResolution</code> に、イベントリスナーを追加します。</p>
+<p>なお、インスタンスの初期値を設定するタイミングの都合で、イベントリスナーの追加は、インスタンスのセットアップの前に行うのが通例のようです。</p>
+<p>円の分割数を <code>update()</code> で指定するプログラムの場合は、分割数の指定が毎フレーム実行されていましたが、イベントリスナーを使用すると、値の変更が行われたときにのみ、分割数の指定が実行されるようになります。</p>
+<hr>
+<h2 id="ボタン">ボタン</h2>
+<p>ボタンインタフェースは <code>ofxButton</code> オブジェクトで実現できます。</p>
+<p>ボタンが押されている間、円を２個描くように変更します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">twoCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">circleResolution</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">);</span>    <span class="c1">// 値が変更されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;two circles&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, 100);    // 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(center, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="o">-&gt;</span><span class="n">x</span> <span class="o">-</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">center</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="o">-&gt;</span><span class="n">x</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">center</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxButton</code> オブジェクトの初期化を行い、GUIに追加します。</p>
+<p>そして、円の描画のところで、<code>twoCircles</code> の値に応じて描画方法を切り替えます。</p>
+<hr>
+<h2 id="ボタンにイベントリスナーを紐付ける">ボタンにイベントリスナーを紐付ける</h2>
+<p><code>ofxButton</code> オブジェクトにイベントリスナーを紐付ける方法をみてゆきます。</p>
+<p>ここでは、ボタンが押されたら、音が鳴るようにしてみます。</p>
+<h3 id="音声ファイルの配置">音声ファイルの配置</h3>
+<p>音声ファイルを <code>bin/data/</code> に配置してください。</p>
+<div class="cols">
+<div class="col" style="flex-grow:87.5">
+<p>サンプルの音声ファイルはこちら。</p>
+</div>
+<div class="col" style="flex-grow:112.5">
+<p class="file"><a href="../../../lectures/openframeworks/gui/ring.wav" download="ring.wav"><span>ring.wav</span></a></p>
+</div>
+</div>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">ringButtonPressed</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">exit</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">twoCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">ringButton</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSoundPlayer</span> <span class="n">ring</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">circleResolution</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">);</span>    <span class="c1">// 値が変更されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    <span class="n">ringButton</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">ringButtonPressed</span><span class="p">);</span>    <span class="c1">// ボタンが押されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;two circles&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">ringButton</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;ring&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ring</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;ring.wav&#34;</span><span class="p">);</span>    <span class="c1">// 音声ファイルの読み込み
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">ringButtonPressed</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ring</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">exit</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ringButton</span><span class="p">.</span><span class="n">removeListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">ringButtonPressed</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、イベントリスナーの追加、ボタンの初期化と GUI への追加、そして、音声ファイルの読み込みを行います。</p>
+<p>そして、関数 <code>ringButtonPressed()</code> にボタンが押されたときの処理を、 <code>exit()</code> にイベントリスナーを削除する終了処理を記述します。</p>
+<hr>
+<h2 id="ラベル">ラベル</h2>
+<p><code>ofxLabel</code> でラベルを作成できます。</p>
+<p>ラベルを使って、ウインドウのサイズをテキスト表示します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">ringButtonPressed</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">exit</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">twoCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">ringButton</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxLabel</span> <span class="n">screenSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSoundPlayer</span> <span class="n">ring</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">circleResolution</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">);</span>    <span class="c1">// 値が変更されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    <span class="n">ringButton</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">ringButtonPressed</span><span class="p">);</span>    <span class="c1">// ボタンが押されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;two circles&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">ringButton</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;ring&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">screenSize</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;screen size&#34;</span><span class="p">,</span> <span class="n">ofToString</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">())</span><span class="o">+</span><span class="s">&#34;x&#34;</span><span class="o">+</span><span class="n">ofToString</span><span class="p">(</span><span class="n">ofGetHeight</span><span class="p">())));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ring</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;ring.wav&#34;</span><span class="p">);</span>    <span class="c1">// 音声ファイルの読み込み
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">windowResized</span><span class="p">(</span><span class="kt">int</span> <span class="n">w</span><span class="p">,</span> <span class="kt">int</span> <span class="n">h</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">screenSize</span> <span class="o">=</span> <span class="n">ofToString</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="s">&#34;x&#34;</span> <span class="o">+</span> <span class="n">ofToString</span><span class="p">(</span><span class="n">h</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>setup()</code> で、<code>ofxLabel</code> にウィンドウのサイズを表すテキストをセットして GUI に追加します。</p>
+<p>そして、ウィンドウサイズが変更されたときに、テキストの更新を行います。</p>
+<hr>
+<h2 id="gui-の現在の値を保存する">GUI の現在の値を保存する</h2>
+<p>GUI の現在の値のセーブとロードをしてみます。</p>
+<p>XML ファイルで保存できます。</p>
+<p>キーボードの <code>s</code> キーでセーブ、<code>l</code> キーでロードするようにします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39; &#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">color</span> <span class="o">=</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;s&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gui</span><span class="p">.</span><span class="n">saveToFile</span><span class="p">(</span><span class="s">&#34;settings.xml&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;l&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gui</span><span class="p">.</span><span class="n">loadFromFile</span><span class="p">(</span><span class="s">&#34;settings.xml&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>ファイル <code>settings.xml</code> の中身も確認してみましょう。</p>
+<hr>
+<h2 id="gui-の表示非表示を切り替える">GUI の表示／非表示を切り替える</h2>
+<p>GUI の表示と非表示を切り替えるようにします。切り替えはキーボードの <code>h</code> キーで行うようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="n">circleResolutionChanged</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span> <span class="n">circleResolution</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">ringButtonPressed</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">exit</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxToggle</span> <span class="n">filled</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxFloatSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxVec2Slider</span> <span class="n">center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxColorSlider</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">circleResolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">twoCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxButton</span> <span class="n">ringButton</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxLabel</span> <span class="n">screenSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofSoundPlayer</span> <span class="n">ring</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="kt">bool</span> <span class="n">bHide</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">circleResolution</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">circleResolutionChanged</span><span class="p">);</span>    <span class="c1">// 値が変更されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    <span class="n">ringButton</span><span class="p">.</span><span class="n">addListener</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">ofApp</span><span class="o">::</span><span class="n">ringButtonPressed</span><span class="p">);</span>    <span class="c1">// ボタンが押されたときに呼ばれる関数をセット
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">filled</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;fill&#34;</span><span class="p">,</span> <span class="nb">true</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">center</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;center&#34;</span><span class="p">,</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">*</span><span class="mf">.5</span><span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">},</span> <span class="p">{</span><span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">()}));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">color</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;color&#34;</span><span class="p">,</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">140</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">circleResolution</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;circle res&#34;</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">90</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;two circles&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">ringButton</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;ring&#34;</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">screenSize</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;screen size&#34;</span><span class="p">,</span> <span class="n">ofToString</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">())</span><span class="o">+</span><span class="s">&#34;x&#34;</span><span class="o">+</span><span class="n">ofToString</span><span class="p">(</span><span class="n">ofGetHeight</span><span class="p">())));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ring</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;ring.wav&#34;</span><span class="p">);</span>    <span class="c1">// 音声ファイルの読み込み
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">bHide</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>    <span class="c1">// 初期値は false
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundGradient</span><span class="p">(</span><span class="n">ofColor</span><span class="o">::</span><span class="n">white</span><span class="p">,</span> <span class="n">ofColor</span><span class="o">::</span><span class="n">gray</span><span class="p">);</span>    <span class="c1">// 背景色をグラデーションに
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// gui.draw();
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="n">bHide</span><span class="p">)</span> <span class="p">{</span>    <span class="c1">// bHide が false のときだけ GUI を表示
+</span></span></span><span class="line"><span class="cl">        <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, 100);    // 円を描く
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(ofGetWidth() / 2, ofGetHeight() / 2, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// ofDrawCircle(center, radius);
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">twoCircles</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="o">-&gt;</span><span class="n">x</span> <span class="o">-</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">center</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="o">-&gt;</span><span class="n">x</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">center</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofDrawCircle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39; &#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">color</span> <span class="o">=</span> <span class="n">ofColor</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;s&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gui</span><span class="p">.</span><span class="n">saveToFile</span><span class="p">(</span><span class="s">&#34;settings.xml&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;l&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">gui</span><span class="p">.</span><span class="n">loadFromFile</span><span class="p">(</span><span class="s">&#34;settings.xml&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;h&#39;</span><span class="p">)</span> <span class="p">{</span>    <span class="c1">// h キーで true/false を切り替え
+</span></span></span><span class="line"><span class="cl">        <span class="n">bHide</span> <span class="o">=</span> <span class="o">!</span><span class="n">bHide</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/box2d/" rel="prev"><small>前</small>Box2D</a></span><span><a href="../../../lectures/openframeworks/3d-graphics/" rel="next"><small>次</small>3次元グラフィックス</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>３．画像をあつかってみよう | 松山研究室</title>
+<meta name="description" content="「メディア情報学」を担当している松山です。よろしくお願いします。 さて、私の担当は今回が最終回です。 これまでは、円や長方形といった図形を描くことによる情報表現について触れてきました。 今回は、画像を読み込んであつかって…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/media-informatics/03-images/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/media-informatics/03-images/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="３．画像をあつかってみよう">
+<meta property="og:description" content="「メディア情報学」を担当している松山です。よろしくお願いします。 さて、私の担当は今回が最終回です。 これまでは、円や長方形といった図形を描くことによる情報表現について触れてきました。 今回は、画像を読み込んであつかって…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/media-informatics/">メディア情報学</a></li><li class="here" aria-current="page">３．画像をあつかってみよう</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>３．画像をあつかってみよう</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#画像を表示する">画像を表示する</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#画像を加工する">画像を加工する</a></li>
+    <li><a href="#画像は数値の集まり">画像は数値の集まり</a></li>
+    <li><a href="#コンピューターメディア">コンピューターメディア</a></li>
+    <li><a href="#まとめ">まとめ</a></li>
+    <li><a href="#作品制作とレポート課題">作品制作とレポート課題</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>「メディア情報学」を担当している松山です。よろしくお願いします。</p>
+<p>さて、私の担当は今回が最終回です。</p>
+<p>これまでは、円や長方形といった図形を描くことによる情報表現について触れてきました。</p>
+<p>今回は、画像を読み込んであつかってみます。</p>
+<p>今回もいくつかのサンプルプログラムを載せています。実際に自分の手で書いて実行してください。</p>
+<p>では、はじめましょう。</p>
+<hr>
+<h2 id="画像を表示する">画像を表示する</h2>
+<p>まずは、画像を読み込んで表示するプログラムからはじめます。</p>
+<p>こちら、自分のPCにある画像を使うこともできるのですが、まずは、「<a href="https://picsum.photos/">https://picsum.photos</a>」という、ランダムな画像を返してくれるWebサイトの画像を読み込んで表示させてみます。</p>
+<p>下記のプログラムを、p5.js ウェブエディタに書いて、実行してみてください。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/Xs_Nta45P">Load-Image-from-Web by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>Webサイト「<a href="https://picsum.photos/">https://picsum.photos</a>」から画像を読み込んで表示するプログラム。</figcaption><div class="highlight" caption="Webサイト「[https://picsum.photos](https://picsum.photos/)」から画像を読み込んで表示するプログラム。"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:432px;--r:1.5360983102918586">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/screenshot-2026-09-03_20.45.54_hu_4da02fc85569aa0c.webp"><img src="../../../lectures/media-informatics/03-images/screenshot-2026-09-03_20.45.54_hu_cf4f2f20eca17222.webp" srcset="../../../lectures/media-informatics/03-images/screenshot-2026-09-03_20.45.54_hu_949df716ff66741.webp 480w, ../../../lectures/media-informatics/03-images/screenshot-2026-09-03_20.45.54_hu_4f2bd4a4773f4800.webp 960w, ../../../lectures/media-informatics/03-images/screenshot-2026-09-03_20.45.54_hu_cf4f2f20eca17222.webp 1600w" sizes="(max-width: 600px) 92vw, 432px" width="2000" height="1302" alt="" loading="lazy" decoding="async"></a><figcaption>実行すると、マウスの位置に画像が表示される。<br>実行するごとに違う画像が表示される。</figcaption></figure><p>プログラム5行目の <code>loadImage(&quot;https://picsum.photos/200&quot;)</code> は、幅 200 ピクセル、高さ 200 ピクセルのランダムな画像を作ってもらい、それを変数 <code>img</code> に保持しています。</p>
+<p>そして、プログラム10行目の <code>image(img, mouseX, mouseY);</code> で、画像 <code>img</code> をマウスの位置に描画しています。</p>
+<p>他にも、このプログラムには新要素 <code>async</code> と <code>await</code> がありますが、今は気にしなくても構いません。雰囲気的には、画像を準備するのに生じるタイムラグを考慮している感じです。</p>
+<p>ちなみに、「<a href="https://picsum.photos/">https://picsum.photos</a>」はランダムな画像を返してくれますが、 <code>&quot;https://picsum.photos/id/28/200&quot;</code> と書くと、「<strong>id=28</strong>」の常に同じ画像が返ってきます。</p>
+<p>と。今回は上記の方法を基に進めてゆきますが、自分のPCにある画像を使う方法も紹介しておきます。興味ありましたら、下記「自分のPCにある画像を使う方法」を展開して、実際にやってみてください。</p>
+<details class="more"><summary>自分のPCにある画像を使う方法</summary>
+<p>p5.js に画像をアップロードして表示させる方法です。</p>
+<p>p5.js では、PNG（.png）、JPEG（.jpg / .jpeg）、GIF（.gif）の画像に対応しています。<br>
+iPhoneの写真フォーマットであるHEIC（.heic）には対応していないみたいです。</p>
+<p>それで、画像をアップロードするためには、まずは、 p5.js アカウントを作成する必要があります。アカウントの作成は、Sign up を押して必要な項目を記入すればOKです。</p>
+<p>そして、以下の手順にしたがって、画像ファイルをアップロードしてください。</p>
+<figure class="img" style="--w:288px;--r:1.514004542013626">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/upload01_annotated_hu_e662a976282a4d79.webp"><img src="../../../lectures/media-informatics/03-images/upload01_annotated_hu_5e5f75ea617ac29e.webp" srcset="../../../lectures/media-informatics/03-images/upload01_annotated_hu_2e6d8ced2c2997ed.webp 480w, ../../../lectures/media-informatics/03-images/upload01_annotated_hu_3157b0b4764ab5c.webp 960w, ../../../lectures/media-informatics/03-images/upload01_annotated_hu_5e5f75ea617ac29e.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1321" alt="" loading="lazy" decoding="async"></a><figcaption>赤丸で囲まれた「&gt;」を押す。</figcaption></figure><figure class="img" style="--w:288px;--r:1.514004542013626">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/upload02_hu_1b410fa0f8afb703.webp"><img src="../../../lectures/media-informatics/03-images/upload02_hu_c42e5cf1c7bed400.webp" srcset="../../../lectures/media-informatics/03-images/upload02_hu_7e07fdff98c4c46e.webp 480w, ../../../lectures/media-informatics/03-images/upload02_hu_349fda81960cc449.webp 960w, ../../../lectures/media-informatics/03-images/upload02_hu_c42e5cf1c7bed400.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1321" alt="" loading="lazy" decoding="async"></a><figcaption>すると、ファイル一覧のサイドバーが表示される。</figcaption></figure><figure class="img" style="--w:288px;--r:1.514004542013626">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/upload03_hu_cb5b9dd418d83674.webp"><img src="../../../lectures/media-informatics/03-images/upload03_hu_e3e04b9b47c77a4e.webp" srcset="../../../lectures/media-informatics/03-images/upload03_hu_f8bc8b549080c32c.webp 480w, ../../../lectures/media-informatics/03-images/upload03_hu_b1cab2bc90e74640.webp 960w, ../../../lectures/media-informatics/03-images/upload03_hu_e3e04b9b47c77a4e.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1321" alt="" loading="lazy" decoding="async"></a><figcaption>「+」を押して、「Upload file」を選択する。</figcaption></figure><figure class="img" style="--w:288px;--r:1.514004542013626">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/upload04_hu_ece9bf653d13c372.webp"><img src="../../../lectures/media-informatics/03-images/upload04_hu_17317019962c52cd.webp" srcset="../../../lectures/media-informatics/03-images/upload04_hu_5976589c6f0f3ebc.webp 480w, ../../../lectures/media-informatics/03-images/upload04_hu_a67ade9d5ca5e81.webp 960w, ../../../lectures/media-informatics/03-images/upload04_hu_17317019962c52cd.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1321" alt="" loading="lazy" decoding="async"></a><figcaption>ここに、アップロードしたい画像ファイルをドラッグ＆ドロップする。</figcaption></figure><figure class="img" style="--w:288px;--r:1.514004542013626">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/upload05_hu_46d3054262d6facd.webp"><img src="../../../lectures/media-informatics/03-images/upload05_hu_b32ecfb48644977e.webp" srcset="../../../lectures/media-informatics/03-images/upload05_hu_6afdc523f738eecb.webp 480w, ../../../lectures/media-informatics/03-images/upload05_hu_f9268ba48ce3c43f.webp 960w, ../../../lectures/media-informatics/03-images/upload05_hu_b32ecfb48644977e.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1321" alt="" loading="lazy" decoding="async"></a><figcaption>ファイル一覧に、アップロードした画像ファイル名（ここでは「sample.png」）が表示されていればOKです。</figcaption></figure><p>画像のアップロードが完了したら、ファイル一覧から「sketch.js」を選択し、次のプログラムを書いてください。プログラム中の <code>&quot;sample.png&quot;</code> は、アップロードした画像ファイルのファイル名と一致している必要があります。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/QUxu9cmfQ">Load-Image by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>画像を読み込んで表示するプログラム</figcaption><div class="highlight" caption="画像を読み込んで表示するプログラム"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;sample.png&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:480px;--r:1.4619883040935673">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/myImage_hu_e646ab0155547b33.webp"><img src="../../../lectures/media-informatics/03-images/myImage_hu_d1f7cca04640c665.webp" srcset="../../../lectures/media-informatics/03-images/myImage_hu_49b6051cbf66e950.webp 480w, ../../../lectures/media-informatics/03-images/myImage_hu_d4b717f13af8ab67.webp 960w, ../../../lectures/media-informatics/03-images/myImage_hu_d1f7cca04640c665.webp 1600w" sizes="(max-width: 600px) 92vw, 480px" width="2000" height="1368" alt="" loading="lazy" decoding="async"></a><figcaption>アップロードした画像が、マウスの位置に表示される。</figcaption></figure></details>
+<h4 id="画像の位置と大きさ">画像の位置と大きさ</h4>
+<p>表示させる画像の位置と大きさは、プログラムで指定できます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span></span></span></code></pre></div></figure>
+<p>のところを、下記のように変更してみてください。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><figcaption>画像の位置をキャンバスの左上 (0, 0) に固定</figcaption><div class="highlight" caption="画像の位置をキャンバスの左上 (0, 0) に固定"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><figcaption>画像の大きさを変更することもできます。<br>この例では、 200x150 に変更します。</figcaption><div class="highlight" caption="画像の大きさを変更することもできます。&lt;br&gt;この例では、 200x150 に変更します。"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<hr>
+<h2 id="画像を加工する">画像を加工する</h2>
+<p>関数 <code>filter()</code> を使うと、キャンバス全体にフィルタをかけることができます。</p>
+<figure class="img" style="--w:192px;--r:1">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/sample.png"><img src="../../../lectures/media-informatics/03-images/sample.png" width="256" height="256" alt="" loading="lazy" decoding="async"></a><figcaption>参考：入力画像</figcaption></figure><p>なお、ここに掲載した画像は、比較のために同じ画像にかけた例です。実際にはランダムな画像が表示されます。</p>
+<p>同じ画像にフィルタをかけるには、先ほどの <code>&quot;https://picsum.photos/id/28/200&quot;</code> のようにidを指定するか、または「自分のPCにある画像を使う方法」で読み込んだ画像を使えばOKです。</p>
+<div class="cols">
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/a4CZJbmJr">Image-Filter by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>画像をグレースケールに</figcaption><div class="highlight" caption="画像をグレースケールに"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">filter</span><span class="p">(</span><span class="nx">GRAY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:0.99609375">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.36.56_hu_5f7942a5fa25d2d6.webp"><img src="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.36.56_hu_5f7942a5fa25d2d6.webp" width="510" height="512" alt="" loading="lazy" decoding="async"></a><figcaption>GRAY</figcaption></figure>
+</div>
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/vXW_0N7ef">Image-Filter-Invert by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>画像の色を反転</figcaption><div class="highlight" caption="画像の色を反転"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">filter</span><span class="p">(</span><span class="nx">INVERT</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1.0078125">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.40.45_hu_4c89e851f36477d8.webp"><img src="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.40.45_hu_4c89e851f36477d8.webp" width="516" height="512" alt="" loading="lazy" decoding="async"></a><figcaption>INVERT</figcaption></figure>
+</div>
+</div>
+<div class="cols">
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/hyIhXSECq">Image-Filter-Posterize by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>画像の色の数を減らす</figcaption><div class="highlight" caption="画像の色の数を減らす"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">filter</span><span class="p">(</span><span class="nx">POSTERIZE</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1.0039370078740157">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.37.50_hu_63a16bb611efe28b.webp"><img src="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.37.50_hu_63a16bb611efe28b.webp" width="510" height="508" alt="" loading="lazy" decoding="async"></a><figcaption>POSTERIZE</figcaption></figure>
+</div>
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/66qbQ5JP9">Image-Filter-Blur by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>画像をぼかす</figcaption><div class="highlight" caption="画像をぼかす"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">filter</span><span class="p">(</span><span class="nx">BLUR</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1">
+<a class="zoom" href="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.38.12_hu_45494f1e18ff41fe.webp"><img src="../../../lectures/media-informatics/03-images/screenshot-2026-09-04_15.38.12_hu_45494f1e18ff41fe.webp" width="526" height="526" alt="" loading="lazy" decoding="async"></a><figcaption>BLUR</figcaption></figure>
+</div>
+</div>
+<hr>
+<h2 id="画像は数値の集まり">画像は数値の集まり</h2>
+<p>なぜコンピューターで画像の加工ができるのか。</p>
+<p>まずは、画像は数値の集まりであることを確認してみます。</p>
+<div class="cols">
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/NS_skNco8">Color-Picker-1 by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>マウス位置の色を取得して表示</figcaption><div class="highlight" caption="マウス位置の色を取得して表示"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">  <span class="kd">let</span> <span class="nx">c</span> <span class="o">=</span> <span class="nx">get</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">noStroke</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="nx">c</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">rect</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<p><a href="https://editor.p5js.org/m18u/sketches/6ruxmNdYa">Color-Picker-2 by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>マウス位置の色を取得して表示</figcaption><div class="highlight" caption="マウス位置の色を取得して表示"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">img</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">img</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">loadImage</span><span class="p">(</span><span class="s2">&#34;https://picsum.photos/200&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">image</span><span class="p">(</span><span class="nx">img</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">  <span class="kd">let</span> <span class="nx">c</span> <span class="o">=</span> <span class="nx">get</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">noStroke</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="nx">c</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">rect</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">textSize</span><span class="p">(</span><span class="mi">24</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="nx">c</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="nx">c</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="nx">c</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<figure class="img video" style="--w:420px"><video controls playsinline preload="metadata" src="../../../lectures/media-informatics/03-images/color_picker.mp4"></video><figcaption>マウス位置の色を取得して表示</figcaption></figure>
+<p>プログラム中の <code>get(mouseX, mouseY)</code> は、「マウスの位置にある点の色を取得する」というプログラムです。</p>
+<p>取得した色を変数 <code>c</code> に入れて、その色を <code>fill(c)</code> を使って、長方形の塗り色にしています。</p>
+<p>そして、 <code>c[0]</code> 、 <code>c[1]</code> 、 <code>c[2]</code> と書くと、取得した色の R, G, B の数値をそれぞれ取り出すことができます。</p>
+<p>画像は、この <code>(R, G, B)</code> の数値の組（ピクセル）が、びっしり並んだものです。</p>
+<p>さきほどのフィルタは、実際には、この R, G, B の数値を計算し直しています。たとえばグレースケール（GRAY）は、3つの数値から明るさを計算して置き換えています。</p>
+<hr>
+<h2 id="コンピューターメディア">コンピューターメディア</h2>
+<p>今回は画像をあつかってみました。</p>
+<p>p5.js では、他にも、オーディオや動画を扱うことも可能です。</p>
+<p>画像データや、オーディオデータ、動画データは、まとめてメディアデータと呼ぶことがあります。<br>
+また、画像ファイル、オーディオファイル、動画ファイルは、まとめてメディアファイルと呼ぶことがあります。</p>
+<p>コンピューターは、これらメディアデータをとりあつかい、加工することができます。</p>
+<p>これらに共通するのは、すべてコンピューターの中では数値の並びとして表現され、計算できるということ。</p>
+<p>これも、メディアとしてのコンピューターの大きな特徴であると考えることができます。</p>
+<hr>
+<h2 id="まとめ">まとめ</h2>
+<p>ちょっとふりかえってまとめてみると、</p>
+<ul>
+<li>第１回：コンピューターは、ユーザーの入力に対してリアルタイムに反応することができること。</li>
+<li>第２回：見立てを上手く活用して、ユーザーが操作可能なGUIやゲームを実現できること。</li>
+<li>第３回：メディアデータはコンピューターの内部では数値として表され、したがって、計算の対象であること。</li>
+</ul>
+<p>と、メディアとしてのコンピューターを考えてきました。</p>
+<p>いまや、コンピューターは社会生活の上で無くてはならないものとなっており、メディア的側面としての活用も日常的になっています。</p>
+<p>みなさんのこれからの学びでもコンピューターは普通に使われていくことになりますが、コンピューターがどのような道具であるかを意識すると、より高度な使い方ができるようになると思います。</p>
+<hr>
+<h2 id="作品制作とレポート課題">作品制作とレポート課題</h2>
+<p>さいごに、レポート課題について説明します。</p>
+<p>これまでに、いくつか実際に動作するプログラムを紹介してきました。</p>
+<p>せっかくなので、自分でも何かオリジナルのプログラムを作ってみてください。<br>
+今回の授業３回分を受講してから１つ作ってみてください。</p>
+<p>授業で紹介した内容をすべて含んでいる必要はありませんし、特別高度なものを作る必要もありません。</p>
+<p>まずは、どんなに小さいプログラムでも構いませんので、自分のアイディアをプログラムで実現することに挑戦してみてほしいと思います。</p>
+<p>そして、以下の内容を含んだレポートを作成してください。</p>
+<ul>
+<li>どのようなものを作ろうとしたか（アイディア）</li>
+<li>どうやって作ったのか（工夫）</li>
+<li>作ったプログラムもレポートに掲載してください</li>
+<li>どのようなものができたか（結果）</li>
+<li>プログラムの動作を表すスクリーンショット画像</li>
+<li>作ったものの考察（評価）</li>
+</ul>
+<p>レポートの決まった様式やページ数の制約はありませんが、上記の項目を過不足なく含んでください。</p>
+<p>レポートはPDFファイルにして、WebClass から提出してください。</p>
+<hr>
+<p>松山担当分はここまでです。おつかれさまでした。</p>
+
+</div>
+</div>
+<nav class="pager" aria-label="メディア情報学"><span><a href="../../../lectures/media-informatics/02-motion-and-reaction/" rel="prev"><small>前</small>２．動きと反応をつくってみよう</a></span><span></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

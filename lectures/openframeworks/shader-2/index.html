@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shader（その２） | 松山研究室</title>
+<meta name="description" content="openFrameworks で Shader を使う方法について。 今回は頂点シェーダ（Vertex Shader）を中心にみてゆきます。 準備 開始するにあたり、前回 のプログラムを少しだけ変更しておきます。…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/shader-2/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/shader-2/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="Shader（その２）">
+<meta property="og:description" content="openFrameworks で Shader を使う方法について。 今回は頂点シェーダ（Vertex Shader）を中心にみてゆきます。 準備 開始するにあたり、前回 のプログラムを少しだけ変更しておきます。…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">Shader（その２）</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>Shader（その２）</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#準備">準備</a></li>
+    <li><a href="#マウスで視点を変更できるようにする">マウスで視点を変更できるようにする</a></li>
+    <li><a href="#頂点の位置にサイン波の揺らぎを加える">頂点の位置にサイン波の揺らぎを加える</a></li>
+    <li><a href="#マウスに応じた形状変形">マウスに応じた形状変形</a></li>
+    <li><a href="#ノイズによる揺らぎを頂点シェーダで">ノイズによる揺らぎを頂点シェーダで</a></li>
+    <li><a href="#頂点シェーダの値をフラグメントシェーダに渡す">頂点シェーダの値をフラグメントシェーダに渡す</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>openFrameworks で Shader を使う方法について。</p>
+<p>今回は頂点シェーダ（Vertex Shader）を中心にみてゆきます。</p>
+<hr>
+<h2 id="準備">準備</h2>
+<p>開始するにあたり、<a href="../../../lectures/openframeworks/shader-1/">前回</a>のプログラムを少しだけ変更しておきます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofShader</span> <span class="n">shader</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofPlanePrimitive</span> <span class="n">plane</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">planeScale</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeWidth</span> <span class="o">=</span> <span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">*</span> <span class="n">planeScale</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeHeight</span> <span class="o">=</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">*</span> <span class="n">planeScale</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeGridSize</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeColums</span> <span class="o">=</span> <span class="n">planeWidth</span> <span class="o">/</span> <span class="n">planeGridSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeRows</span> <span class="o">=</span> <span class="n">planeHeight</span> <span class="o">/</span> <span class="n">planeGridSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">planeWidth</span><span class="p">,</span> <span class="n">planeHeight</span><span class="p">,</span> <span class="n">planeColums</span><span class="p">,</span> <span class="n">planeRows</span><span class="p">,</span> <span class="n">OF_PRIMITIVE_TRIANGLES</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.mapTexCoords(0, 0, 1, 1);
+</span></span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">mapTexCoords</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;shader&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">image0</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;MonaLisa.jpg&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">image1</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;img.jpg&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform1f</span><span class="p">(</span><span class="s">&#34;time&#34;</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image0</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image1</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofTranslate</span><span class="p">(</span><span class="n">ofGetWidth</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">ofGetHeight</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.draw();
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>shader.vert</figcaption><div class="highlight" caption="shader.vert"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">mat4</span> <span class="n">modelViewProjectionMatrix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec4</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">texcoordFrag</span> <span class="o">=</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gl_Position</span> <span class="o">=</span> <span class="n">modelViewProjectionMatrix</span> <span class="o">*</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>shader.frag</figcaption><div class="highlight" caption="shader.frag"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec4</span> <span class="n">outputColor</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">texColor0</span><span class="p">,</span> <span class="n">texColor1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">texColor0</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">texColor1</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex1</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// color = texColor0;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span> <span class="o">=</span> <span class="k">vec4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">outputColor</span> <span class="o">=</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>長方形メッシュが白色のワイヤーフレームで描かれます。この状態からはじめます。</p>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader07_hu_5b30ca639e0f254f.webp"><img src="../../../lectures/openframeworks/shader-2/shader07_hu_3620dd8ffd8a315b.webp" srcset="../../../lectures/openframeworks/shader-2/shader07_hu_db90d3d883fb62c5.webp 480w, ../../../lectures/openframeworks/shader-2/shader07_hu_751c11dec813ba47.webp 960w, ../../../lectures/openframeworks/shader-2/shader07_hu_3620dd8ffd8a315b.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="Shader（その２）の画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="マウスで視点を変更できるようにする">マウスで視点を変更できるようにする</h2>
+<p>カメラオブジェクト <code>ofEasyCam</code> を追加して、マウスで視点を変更できるようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofShader</span> <span class="n">shader</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofPlanePrimitive</span> <span class="n">plane</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">camera</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform1f</span><span class="p">(</span><span class="s">&#34;time&#34;</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image0</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image1</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofTranslate(ofGetWidth()/2, ofGetHeight()/2);
+</span></span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.draw();
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader08_hu_7291b1547d6b852f.webp"><img src="../../../lectures/openframeworks/shader-2/shader08_hu_22eebc913df0e01d.webp" srcset="../../../lectures/openframeworks/shader-2/shader08_hu_1aea11770da0f55d.webp 480w, ../../../lectures/openframeworks/shader-2/shader08_hu_7ee98af1c9f82ce.webp 960w, ../../../lectures/openframeworks/shader-2/shader08_hu_22eebc913df0e01d.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="" loading="lazy" decoding="async"></a><figcaption>視点の移動ができるようになった。</figcaption></figure><hr>
+<h2 id="頂点の位置にサイン波の揺らぎを加える">頂点の位置にサイン波の揺らぎを加える</h2>
+<p>頂点シェーダを編集して、<code>ofPlanePrimitive</code> の各頂点に対して、サイン波による揺らぎを加えてみます。</p>
+<figure class="code"><figcaption>shader.vert</figcaption><div class="highlight" caption="shader.vert"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">mat4</span> <span class="n">modelViewProjectionMatrix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec4</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">newPosition</span> <span class="o">=</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">displacement</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">time</span> <span class="o">+</span> <span class="p">(</span><span class="n">position</span><span class="p">.</span><span class="n">x</span> <span class="o">/</span> <span class="mf">100.0</span><span class="p">))</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">newPosition</span><span class="p">.</span><span class="n">z</span> <span class="o">+=</span> <span class="n">displacement</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">texcoordFrag</span> <span class="o">=</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gl_Position</span> <span class="o">=</span> <span class="n">modelViewProjectionMatrix</span> <span class="o">*</span> <span class="n">newPosition</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader09_hu_1e5c53152f24bd92.webp"><img src="../../../lectures/openframeworks/shader-2/shader09_hu_43dd0ac2cc27cc31.webp" srcset="../../../lectures/openframeworks/shader-2/shader09_hu_d2436a38ae470488.webp 480w, ../../../lectures/openframeworks/shader-2/shader09_hu_d38bdba52f894228.webp 960w, ../../../lectures/openframeworks/shader-2/shader09_hu_43dd0ac2cc27cc31.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="" loading="lazy" decoding="async"></a><figcaption>揺らぎのアニメーション</figcaption></figure><hr>
+<h2 id="マウスに応じた形状変形">マウスに応じた形状変形</h2>
+<p>マウスの位置に応じた形状変形の例をみてゆきます。</p>
+<p>まずは、マウスの位置をシェーダに渡すようにします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform1f</span><span class="p">(</span><span class="s">&#34;time&#34;</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image0</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image1</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">cx</span> <span class="o">=</span> <span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">mx</span> <span class="o">=</span> <span class="n">mouseX</span> <span class="o">-</span> <span class="n">cx</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">my</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">mouseY</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;mousePos&#34;</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">my</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofTranslate(ofGetWidth()/2, ofGetHeight()/2);
+</span></span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.draw();
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>そして、<code>Vertex Shader</code> で、マウスの位置に応じて頂点を移動させるようにします。</p>
+<figure class="code"><figcaption>shader.vert</figcaption><div class="highlight" caption="shader.vert"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">mat4</span> <span class="n">modelViewProjectionMatrix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">mousePos</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec4</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">newPosition</span> <span class="o">=</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// float displacement = sin(time + (position.x / 100.0)) * 100.0;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// newPosition.z += displacement;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec2</span> <span class="n">dir</span> <span class="o">=</span> <span class="n">newPosition</span><span class="p">.</span><span class="n">xy</span> <span class="o">-</span> <span class="n">mousePos</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">dist</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">dir</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">dir</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">dir</span><span class="p">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">dir</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">dist</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="o">&amp;&amp;</span> <span class="n">dist</span> <span class="o">&lt;</span> <span class="mi">150</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">float</span> <span class="n">distNorm</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">dist</span> <span class="o">/</span> <span class="mi">150</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">dir</span> <span class="o">*=</span> <span class="n">distNorm</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">newPosition</span><span class="p">.</span><span class="n">xy</span> <span class="o">+=</span> <span class="n">dir</span><span class="p">.</span><span class="n">xy</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">texcoordFrag</span> <span class="o">=</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gl_Position</span> <span class="o">=</span> <span class="n">modelViewProjectionMatrix</span> <span class="o">*</span> <span class="n">newPosition</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader10_hu_c8700e9ef9866004.webp"><img src="../../../lectures/openframeworks/shader-2/shader10_hu_99add654ca9548b2.webp" srcset="../../../lectures/openframeworks/shader-2/shader10_hu_d5f6664b33e09903.webp 480w, ../../../lectures/openframeworks/shader-2/shader10_hu_9bf12d7a060537a0.webp 960w, ../../../lectures/openframeworks/shader-2/shader10_hu_99add654ca9548b2.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="" loading="lazy" decoding="async"></a><figcaption>マウスで変形。</figcaption></figure><figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader11_hu_66d93449a3d161fb.webp"><img src="../../../lectures/openframeworks/shader-2/shader11_hu_7d0d5405ff33e2ca.webp" srcset="../../../lectures/openframeworks/shader-2/shader11_hu_847ee473c6cf0988.webp 480w, ../../../lectures/openframeworks/shader-2/shader11_hu_95003eedffcdd4ee.webp 960w, ../../../lectures/openframeworks/shader-2/shader11_hu_7d0d5405ff33e2ca.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="" loading="lazy" decoding="async"></a><figcaption>テクスチャを貼るとこうなります。</figcaption></figure><hr>
+<h2 id="ノイズによる揺らぎを頂点シェーダで">ノイズによる揺らぎを頂点シェーダで</h2>
+<p>頂点シェーダでノイズを使って動かす例です。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofShader</span> <span class="n">shader</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofPlanePrimitive</span> <span class="n">plane</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">image1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofEasyCam</span> <span class="n">camera</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofImage</span> <span class="n">imageNoise</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">planeScale</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeWidth</span> <span class="o">=</span> <span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">*</span> <span class="n">planeScale</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeHeight</span> <span class="o">=</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">*</span> <span class="n">planeScale</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeGridSize</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeColums</span> <span class="o">=</span> <span class="n">planeWidth</span> <span class="o">/</span> <span class="n">planeGridSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">planeRows</span> <span class="o">=</span> <span class="n">planeHeight</span> <span class="o">/</span> <span class="n">planeGridSize</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">planeWidth</span><span class="p">,</span> <span class="n">planeHeight</span><span class="p">,</span> <span class="n">planeColums</span><span class="p">,</span> <span class="n">planeRows</span><span class="p">,</span> <span class="n">OF_PRIMITIVE_TRIANGLES</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.mapTexCoords(0, 0, 1, 1);
+</span></span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">mapTexCoords</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;shader&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">image0</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;MonaLisa.jpg&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">image1</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;img.jpg&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">imageNoise</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">OF_IMAGE_GRAYSCALE</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">noiseScale</span> <span class="o">=</span> <span class="n">ofMap</span><span class="p">(</span><span class="n">mouseX</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">noiseVel</span> <span class="o">=</span> <span class="n">ofGetElapsedTimef</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofPixels</span><span class="o">&amp;</span> <span class="n">pixels</span> <span class="o">=</span> <span class="n">imageNoise</span><span class="p">.</span><span class="n">getPixels</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">w</span> <span class="o">=</span> <span class="n">imageNoise</span><span class="p">.</span><span class="n">getWidth</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">h</span> <span class="o">=</span> <span class="n">imageNoise</span><span class="p">.</span><span class="n">getHeight</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">x</span><span class="o">&lt;</span><span class="n">w</span><span class="p">;</span> <span class="n">x</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">y</span><span class="o">&lt;</span><span class="n">h</span><span class="p">;</span> <span class="n">y</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="n">y</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">x</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">            <span class="kt">float</span> <span class="n">noiseValue</span> <span class="o">=</span> <span class="n">ofNoise</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">noiseScale</span><span class="p">,</span> <span class="n">y</span> <span class="o">*</span> <span class="n">noiseScale</span><span class="p">,</span> <span class="n">noiseVel</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="n">pixels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">255</span> <span class="o">*</span> <span class="n">noiseValue</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imageNoise</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform1f</span><span class="p">(</span><span class="s">&#34;time&#34;</span><span class="p">,</span> <span class="n">ofGetElapsedTimef</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;tex1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize0&#34;</span><span class="p">,</span> <span class="n">image0</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image0</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;texSize1&#34;</span><span class="p">,</span> <span class="n">image1</span><span class="p">.</span><span class="n">getWidth</span><span class="p">(),</span> <span class="n">image1</span><span class="p">.</span><span class="n">getHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniformTexture</span><span class="p">(</span><span class="s">&#34;texNoise&#34;</span><span class="p">,</span> <span class="n">imageNoise</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">cx</span> <span class="o">=</span> <span class="n">ofGetWidth</span><span class="p">()</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">ofGetHeight</span><span class="p">()</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">mx</span> <span class="o">=</span> <span class="n">mouseX</span> <span class="o">-</span> <span class="n">cx</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">my</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">mouseY</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">setUniform2f</span><span class="p">(</span><span class="s">&#34;mousePos&#34;</span><span class="p">,</span> <span class="n">mx</span><span class="p">,</span> <span class="n">my</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// ofTranslate(ofGetWidth()/2, ofGetHeight()/2);
+</span></span></span><span class="line"><span class="cl">    <span class="n">plane</span><span class="p">.</span><span class="n">drawWireframe</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// plane.draw();
+</span></span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">shader</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">camera</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">imageNoise</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>shader.vert</figcaption><div class="highlight" caption="shader.vert"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">mat4</span> <span class="n">modelViewProjectionMatrix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">mousePos</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">texNoise</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec4</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">newPosition</span> <span class="o">=</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">displacement</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">texNoise</span><span class="p">,</span> <span class="n">texcoord</span> <span class="o">*</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">80.0</span><span class="o">/</span><span class="mf">1024.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="o">/</span><span class="mf">768.0</span><span class="p">)).</span><span class="n">r</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">newPosition</span><span class="p">.</span><span class="n">z</span> <span class="o">+=</span> <span class="n">displacement</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">texcoordFrag</span> <span class="o">=</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gl_Position</span> <span class="o">=</span> <span class="n">modelViewProjectionMatrix</span> <span class="o">*</span> <span class="n">newPosition</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>shader.frag</figcaption><div class="highlight" caption="shader.frag"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec4</span> <span class="n">outputColor</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">texColor0</span><span class="p">,</span> <span class="n">texColor1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">texColor0</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">texColor1</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex1</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// color = texColor0;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span> <span class="o">=</span> <span class="k">vec4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">outputColor</span> <span class="o">=</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader12_hu_56aa146cdd89ad3e.webp"><img src="../../../lectures/openframeworks/shader-2/shader12_hu_31ba860b2c908fce.webp" srcset="../../../lectures/openframeworks/shader-2/shader12_hu_9d565cfc12a1fb22.webp 480w, ../../../lectures/openframeworks/shader-2/shader12_hu_dce3a615d6459c47.webp 960w, ../../../lectures/openframeworks/shader-2/shader12_hu_31ba860b2c908fce.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="Shader（その２）の画像" loading="lazy" decoding="async"></a></figure><figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader13_hu_90daf83e585383d.webp"><img src="../../../lectures/openframeworks/shader-2/shader13_hu_1b1007114b40c5d1.webp" srcset="../../../lectures/openframeworks/shader-2/shader13_hu_39bfc320594fe69b.webp 480w, ../../../lectures/openframeworks/shader-2/shader13_hu_8960cf5b7fdd12bf.webp 960w, ../../../lectures/openframeworks/shader-2/shader13_hu_1b1007114b40c5d1.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="Shader（その２）の画像" loading="lazy" decoding="async"></a></figure><figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader14_hu_a8379b645c81b467.webp"><img src="../../../lectures/openframeworks/shader-2/shader14_hu_fce784e6c7046533.webp" srcset="../../../lectures/openframeworks/shader-2/shader14_hu_3413cc0ab99f567d.webp 480w, ../../../lectures/openframeworks/shader-2/shader14_hu_72370572fc32561.webp 960w, ../../../lectures/openframeworks/shader-2/shader14_hu_fce784e6c7046533.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="" loading="lazy" decoding="async"></a><figcaption>テクスチャを貼るとこうなります。</figcaption></figure><hr>
+<h2 id="頂点シェーダの値をフラグメントシェーダに渡す">頂点シェーダの値をフラグメントシェーダに渡す</h2>
+<p>頂点シェーダの値をフラグメントシェーダに渡す例です。頂点シェーダの <code>out</code> 変数に出力した値は、補間されてフラグメントシェーダの <code>in</code> 変数に格納されます。</p>
+<figure class="code"><figcaption>shader.vert</figcaption><div class="highlight" caption="shader.vert"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="n">mat4</span> <span class="n">modelViewProjectionMatrix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">mousePos</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">texNoise</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec4</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">float</span> <span class="n">height</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">newPosition</span> <span class="o">=</span> <span class="n">position</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">float</span> <span class="n">displacement</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">texNoise</span><span class="p">,</span> <span class="n">texcoord</span> <span class="o">*</span> <span class="k">vec2</span><span class="p">(</span><span class="mf">80.0</span><span class="o">/</span><span class="mf">1024.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="o">/</span><span class="mf">768.0</span><span class="p">)).</span><span class="n">r</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">newPosition</span><span class="p">.</span><span class="n">z</span> <span class="o">+=</span> <span class="n">displacement</span> <span class="o">*</span> <span class="mf">100.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">height</span> <span class="o">=</span> <span class="n">displacement</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">texcoordFrag</span> <span class="o">=</span> <span class="n">texcoord</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gl_Position</span> <span class="o">=</span> <span class="n">modelViewProjectionMatrix</span> <span class="o">*</span> <span class="n">newPosition</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>shader.frag</figcaption><div class="highlight" caption="shader.frag"><pre tabindex="0" class="chroma"><code class="language-glsl" data-lang="glsl"><span class="line"><span class="cl"><span class="cp">#version 150</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">float</span> <span class="n">time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">sampler2DRect</span> <span class="n">tex1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">uniform</span> <span class="k">vec2</span> <span class="n">texSize1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">vec2</span> <span class="n">texcoordFrag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">in</span> <span class="k">float</span> <span class="n">height</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">out</span> <span class="k">vec4</span> <span class="n">outputColor</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">void</span> <span class="n">main</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">vec4</span> <span class="n">texColor0</span><span class="p">,</span> <span class="n">texColor1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">texColor0</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize0</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">texColor1</span> <span class="o">=</span> <span class="n">texture</span><span class="p">(</span><span class="n">tex1</span><span class="p">,</span> <span class="n">mod</span><span class="p">(</span><span class="n">texcoordFrag</span><span class="p">,</span> <span class="n">texSize1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// color = texColor0;</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// color = vec4(1.0, 1.0, 1.0, 1.0);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span> <span class="o">=</span> <span class="k">vec4</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">outputColor</span> <span class="o">=</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader15_hu_c13a1a3a4c972aaf.webp"><img src="../../../lectures/openframeworks/shader-2/shader15_hu_3bdbb02dc6720666.webp" srcset="../../../lectures/openframeworks/shader-2/shader15_hu_bb904a26a4a980b2.webp 480w, ../../../lectures/openframeworks/shader-2/shader15_hu_67603bfc88fcbca7.webp 960w, ../../../lectures/openframeworks/shader-2/shader15_hu_3bdbb02dc6720666.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="Shader（その２）の画像" loading="lazy" decoding="async"></a></figure><figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/shader-2/shader16_hu_4f3f6f51292d1f6a.webp"><img src="../../../lectures/openframeworks/shader-2/shader16_hu_d6a365c3598aa34c.webp" srcset="../../../lectures/openframeworks/shader-2/shader16_hu_56dc596fc35f423.webp 480w, ../../../lectures/openframeworks/shader-2/shader16_hu_3bfd00f94287d7f9.webp 960w, ../../../lectures/openframeworks/shader-2/shader16_hu_d6a365c3598aa34c.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="Shader（その２）の画像" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/shader-1/" rel="prev"><small>前</small>Shader（その１）</a></span><span><a href="../../../lectures/openframeworks/opencv/" rel="next"><small>次</small>OpenCV</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

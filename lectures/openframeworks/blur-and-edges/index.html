@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラーとエッジ検出 | 松山研究室</title>
+<meta name="description" content="OpenCV を使って画像の加工をおこなってみます。 今回は画像のぼかし（ブラー）とエッジ検出をみてゆきます。 プロジェクト名は openCv2 とします。 ofxCv アドオンを使用する 前回 は…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/blur-and-edges/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/blur-and-edges/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="ブラーとエッジ検出">
+<meta property="og:description" content="OpenCV を使って画像の加工をおこなってみます。 今回は画像のぼかし（ブラー）とエッジ検出をみてゆきます。 プロジェクト名は openCv2 とします。 ofxCv アドオンを使用する 前回 は…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">ブラーとエッジ検出</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>ブラーとエッジ検出</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#ofxcv-アドオンを使用する">ofxCv アドオンを使用する</a></li>
+    <li><a href="#カメラまたは動画を入力">カメラまたは動画を入力</a></li>
+    <li><a href="#gui-を追加する">GUI を追加する</a></li>
+    <li><a href="#画像のぼかしブラー">画像のぼかし（ブラー）</a></li>
+    <li><a href="#エッジ検出">エッジ検出</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>OpenCV を使って画像の加工をおこなってみます。</p>
+<p>今回は画像のぼかし（ブラー）とエッジ検出をみてゆきます。</p>
+<p>プロジェクト名は <code>openCv2</code> とします。</p>
+<figure class="img" style="--w:240px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/blur-and-edges/opencv2_hu_99c2ac66782a8977.webp"><img src="../../../lectures/openframeworks/blur-and-edges/opencv2_hu_fd3bd9935aa57fd2.webp" srcset="../../../lectures/openframeworks/blur-and-edges/opencv2_hu_cc85f645bef1dc3c.webp 480w, ../../../lectures/openframeworks/blur-and-edges/opencv2_hu_1cadcdc20b6e849b.webp 960w, ../../../lectures/openframeworks/blur-and-edges/opencv2_hu_fd3bd9935aa57fd2.webp 1600w" sizes="(max-width: 600px) 92vw, 240px" width="2000" height="1599" alt="ブラーとエッジ検出の画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="ofxcv-アドオンを使用する">ofxCv アドオンを使用する</h2>
+<p><a href="../../../lectures/openframeworks/opencv/">前回</a>は、<code>openFrameworks</code> で <code>OpenCV</code> を使う方法として、アドオン <code>ofxOpenCV</code> を紹介しました。</p>
+<p>今回は、同じ <code>OpenCV</code> の別のアドオンである <code>ofxCv</code> を使って画像のぼかし（ブラー）とエッジ検出を行います。</p>
+<p>この２つのアドオンは、どちらも <code>openFrameworks</code> で <code>OpenCV</code> を使うためのものですが、 <code>ofxCv</code> の方が使い勝手の評価が良いみたいです。</p>
+<p>まずは、<code>ofxCv</code> アドオンを使用するための設定を行います。</p>
+<p><code>ofxCv</code> アドオンが無い場合は、下記の手順を行なってください。</p>
+<ul>
+<li>プログラムファイルをダウンロード：<a href="https://github.com/kylemcdonald/ofxCv">https://github.com/kylemcdonald/ofxCv</a></li>
+<li>ディレクトリの名前を変更：ofxCv-master -&gt; ofxCv</li>
+<li>ディレクトリを移動：<code>&lt;openFrameworks&gt;/addons/ofxCv</code></li>
+</ul>
+<p><code>addons.make</code> に、下記を追加してください。</p>
+<p>今回は GUI も使いますので、<code>ofxGui</code>も追加しておきます。</p>
+<figure class="code"><figcaption>addons.make</figcaption><div class="highlight" caption="addons.make"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ofxCv</span>
+</span></span><span class="line"><span class="cl"><span class="n">ofxGui</span></span></span></code></pre></div></figure>
+<p><code>addons.make</code> に、</p>
+<figure class="code"><figcaption>addons.make</figcaption><div class="highlight" caption="addons.make"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ofxOpenCv</span></span></span></code></pre></div></figure>
+<p>の追加も必要という説明をよく見かけますが、試した限りでは不要のようです。もし必要そうなら追加してください。</p>
+<p>次に、 <code>ofApp.h</code> で、ヘッダファイル <code>ofxCv.h</code> と <code>ofxGui.h</code> のインクルードを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="カメラまたは動画を入力">カメラまたは動画を入力</h2>
+<p>まずは、カメラまたは動画の入力を <code>ofImage</code> オブジェクトの <code>imageIn</code> で受け取るようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// #define _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoPlayer</span> <span class="n">vidPlayer</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgIn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;fingers.mov&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">setLoopState</span><span class="p">(</span><span class="n">OF_LOOP_NORMAL</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidPlayer</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidPlayer</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="gui-を追加する">GUI を追加する</h2>
+<p>パラメータ操作のための GUI を追加します。</p>
+<p>GUI については <a href="../../../lectures/openframeworks/gui/">GUI</a> を参照してください。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// #define _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoPlayer</span> <span class="n">vidPlayer</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgIn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMax</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;fingers.mov&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">setLoopState</span><span class="p">(</span><span class="n">OF_LOOP_NORMAL</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMin</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny min&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMax</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny max&#34;</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidPlayer</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidPlayer</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="画像のぼかしブラー">画像のぼかし（ブラー）</h2>
+<p>OpenCVでは、いくつかのブラーアルゴリズムが実装されています。ここでは、<code>blur, GaussianBlur, medianBlur</code>の３つを試してみます。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// #define _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoPlayer</span> <span class="n">vidPlayer</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgIn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgBlur</span><span class="p">,</span> <span class="n">imgGaussian</span><span class="p">,</span> <span class="n">imgMedian</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMax</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;fingers.mov&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">setLoopState</span><span class="p">(</span><span class="n">OF_LOOP_NORMAL</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgBlur</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGaussian</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgMedian</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMin</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny min&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMax</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny max&#34;</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidPlayer</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidPlayer</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">blur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgBlur</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgGaussian</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">medianBlur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgMedian</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">imgBlur</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgGaussian</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgMedian</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgBlur</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGaussian</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgMedian</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">670</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>スライダーで <code>radius</code> の値を変更して、効果を観察してみててください。</p>
+<hr>
+<h2 id="エッジ検出">エッジ検出</h2>
+<p>次に、Canny 法と呼ばれるエッジ検出手法を実装してみます。</p>
+<p>エッジ検出には色情報は不要なので、いちどグレースケールに変換して、その画像のエッジを検出します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxCv.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxGui.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// #define _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoGrabber</span> <span class="n">vidGrabber</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">ofVideoPlayer</span> <span class="n">vidPlayer</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgIn</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgBlur</span><span class="p">,</span> <span class="n">imgGaussian</span><span class="p">,</span> <span class="n">imgMedian</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofImage</span> <span class="n">imgGray</span><span class="p">,</span> <span class="n">imgEdge</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxPanel</span> <span class="n">gui</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">radius</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxIntSlider</span> <span class="n">cannyMax</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">setVerbose</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">initGrabber</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="s">&#34;fingers.mov&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">play</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">setLoopState</span><span class="p">(</span><span class="n">OF_LOOP_NORMAL</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgBlur</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGaussian</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgMedian</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGray</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgEdge</span><span class="p">.</span><span class="n">allocate</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">OF_IMAGE_COLOR</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">setup</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">radius</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;radius&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMin</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny min&#34;</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">cannyMax</span><span class="p">.</span><span class="n">setup</span><span class="p">(</span><span class="s">&#34;canny max&#34;</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bNewFrame</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidGrabber</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidGrabber</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">    <span class="n">vidPlayer</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">bNewFrame</span> <span class="o">=</span> <span class="n">vidPlayer</span><span class="p">.</span><span class="n">isFrameNew</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bNewFrame</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#ifdef _USE_LIVE_VIDEO
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidGrabber</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#else
+</span></span></span><span class="line"><span class="cl">        <span class="n">imgIn</span><span class="p">.</span><span class="n">setFromPixels</span><span class="p">(</span><span class="n">vidPlayer</span><span class="p">.</span><span class="n">getPixels</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">        <span class="cp">#endif
+</span></span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">blur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgBlur</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgGaussian</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">medianBlur</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgMedian</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">convertColor</span><span class="p">(</span><span class="n">imgIn</span><span class="p">,</span> <span class="n">imgGray</span><span class="p">,</span> <span class="n">CV_RGB2GRAY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofxCv</span><span class="o">::</span><span class="n">Canny</span><span class="p">(</span><span class="n">imgGray</span><span class="p">,</span> <span class="n">imgEdge</span><span class="p">,</span> <span class="n">cannyMin</span><span class="p">,</span> <span class="n">cannyMax</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">imgBlur</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgGaussian</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgMedian</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgGray</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">imgEdge</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">imgIn</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgBlur</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGaussian</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgMedian</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">670</span><span class="p">,</span> <span class="mi">260</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgGray</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">510</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">imgEdge</span><span class="p">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">510</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">gui</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>スライダーで <code>cannyMin</code> と <code>cannyMax</code> の値を変更して、効果をみてみてください。</p>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/opencv/" rel="prev"><small>前</small>OpenCV</a></span><span><a href="../../../lectures/openframeworks/classes/" rel="next"><small>次</small>クラス（コンストラクタ）</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

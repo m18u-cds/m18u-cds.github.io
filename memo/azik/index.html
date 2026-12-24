@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分用のAZIKメモ | 松山研究室</title>
+<meta name="description" content="Macの日本語入力に、ATOKとAZIKを使ってみようと思ったメモ。 経緯 次の記事がおすすめに出てきたのが直接的なきっかけです。 思考の速さで日本語入力したい【Neo AZIK】 この記事に影響されて、僕も楽しく日本語…">
+<link rel="canonical" href="https://m18u-cds.github.io/memo/azik/">
+<meta property="og:url" content="https://m18u-cds.github.io/memo/azik/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="自分用のAZIKメモ">
+<meta property="og:description" content="Macの日本語入力に、ATOKとAZIKを使ってみようと思ったメモ。 経緯 次の記事がおすすめに出てきたのが直接的なきっかけです。 思考の速さで日本語入力したい【Neo AZIK】 この記事に影響されて、僕も楽しく日本語…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../icons/memo.916130e9dc21e652386df8c84c0a87ac9ee23f849b510433bbf221ce314e8622.png">
+
+<link rel="stylesheet" href="../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-memo">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../">松山研究室</a></li><li><a href="../../memo/">メモ</a></li><li class="here" aria-current="page">自分用のAZIKメモ</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../diary/">日記</a><a href="../../lectures/">授業</a><a href="../../cv/">CV</a><a href="../../profile/">Profile</a><a href="../../memo/" aria-current="true">メモ</a><a href="../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>自分用のAZIKメモ</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#経緯">経緯</a></li>
+    <li><a href="#方向性">方向性</a></li>
+    <li><a href="#参考">参考</a></li>
+    <li><a href="#私の設定">私の設定</a>
+      <ul>
+        <li><a href="#ん">「ん」</a></li>
+        <li><a href="#っ">「っ」</a></li>
+        <li><a href="#ぁぃぅぇぉ">「ぁぃぅぇぉ」</a></li>
+        <li><a href="#しゃ行">「しゃ」行</a></li>
+        <li><a href="#ちゃ行">「ちゃ」行</a></li>
+        <li><a href="#撥音拡張">撥音拡張</a></li>
+        <li><a href="#二重母音拡張">二重母音拡張</a></li>
+      </ul>
+    </li>
+    <li><a href="#atokから削除">ATOKから削除</a>
+      <ul>
+        <li><a href="#l関係">「L」関係</a></li>
+        <li><a href="#sh関係">「sh」関係</a></li>
+        <li><a href="#w関係">「w」関係</a></li>
+        <li><a href="#x関係">「x」関係</a></li>
+      </ul>
+    </li>
+    <li><a href="#実装ログ">実装ログ</a>
+      <ul>
+        <li><a href="#2025年1月3日">2025年1月3日</a></li>
+      </ul>
+    </li>
+    <li><a href="#とりあえず">とりあえず</a>
+      <ul>
+        <li><a href="#メモ">メモ</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>Macの日本語入力に、ATOKとAZIKを使ってみようと思ったメモ。</p>
+<hr>
+<h2 id="経緯">経緯</h2>
+<p>次の記事がおすすめに出てきたのが直接的なきっかけです。<br>
+<a href="https://zenn.dev/vim_jp/articles/neo-azik-for-you">思考の速さで日本語入力したい【Neo AZIK】</a><br>
+この記事に影響されて、僕も楽しく日本語入力できればいいなと思いまして。</p>
+<p>私、普段はUSキーボードのMacを使っています。<br>
+日本語入力はローマ字入力で、かな入力はできません。<br>
+そういえば、最近の日本語入力に、ちょっとしっくり来ていなかったところもあったような気も。</p>
+<p>そんなわけで、試しにAZIKを導入してみようかなと。あとは、なんとなくATOKも一緒に。</p>
+<hr>
+<h2 id="方向性">方向性</h2>
+<p>ローマ字入力のデフォルト設定からあまり変えない。</p>
+<p>試しながら少しずつ変更を加えてゆきたいなぁと。</p>
+<p>ですのであんまりパフォーマンスを突き詰めないかも。自分の楽しさ重視。</p>
+<hr>
+<h2 id="参考">参考</h2>
+<p>下記の記事を参考にしています。というか、使いたい部分だけをそのまま持ってきています。</p>
+<p><a href="https://web.archive.org/web/20240720205500/http://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm">AZIK総合解説書</a></p>
+<p><a href="https://zenn.dev/vim_jp/articles/my-azik-is-burning">俺のAZIKが火を噴くぜ！</a></p>
+<p><a href="https://zenn.dev/vim_jp/articles/neo-azik-for-you">思考の速さで日本語入力したい【Neo AZIK】</a></p>
+<hr>
+<h2 id="私の設定">私の設定</h2>
+<p>現時点の設定メモです。試行錯誤的に設定しているので、コロコロ変わるかもしれません。</p>
+<h3 id="ん">「ん」</h3>
+<p>「Q」キーで「ん」を打てるようにします。これは<a href="https://web.archive.org/web/20240720205500/http://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm">オリジナル</a>通り。</p>
+<h3 id="っ">「っ」</h3>
+<p>「L」キーで「っ」。こちらは<a href="https://zenn.dev/vim_jp/articles/my-azik-is-burning">この記事</a>のアイディア。</p>
+<p>オリジナルでは「っ」の入力に「 ; 」キーが割り当てられているが、「 ; 」はよく使うので割り当てていません。</p>
+<h3 id="ぁぃぅぇぉ">「ぁぃぅぇぉ」</h3>
+<p>「xx」を前置することにしました。これも、<a href="https://zenn.dev/vim_jp/articles/my-azik-is-burning">この記事</a>のアイディアから。</p>
+<div class="table"><table><tbody><tr><td>XXA</td><td>ぁ</td></tr><tr><td>XXI</td><td>ぃ</td></tr><tr><td>XXU</td><td>ぅ</td></tr><tr><td>XXE</td><td>ぇ</td></tr><tr><td>XXO</td><td>ぉ</td></tr></tbody></table></div>
+<h3 id="しゃ行">「しゃ」行</h3>
+<p>子音キー「x」で「しゃ行」を入力できるようにしました。オリジナル通り。</p>
+<div class="table"><table><tbody><tr><td>XA</td><td>しゃ</td></tr><tr><td>XI</td><td>し</td></tr><tr><td>XU</td><td>しゅ</td></tr><tr><td>XE</td><td>しぇ</td></tr><tr><td>XO</td><td>しょ</td></tr></tbody></table></div>
+<h3 id="ちゃ行">「ちゃ」行</h3>
+<p>子音キー「c」で「ちゃ行」を入力できるようにしました。オリジナル通り。</p>
+<div class="table"><table><tbody><tr><td>CA</td><td>ちゃ</td></tr><tr><td>CI</td><td>ち</td></tr><tr><td>CU</td><td>ちゅ</td></tr><tr><td>CE</td><td>ちぇ</td></tr><tr><td>CO</td><td>ちょ</td></tr></tbody></table></div>
+<h3 id="撥音拡張">撥音拡張</h3>
+<p><a href="https://web.archive.org/web/20240720205500/http://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm">オリジナルサイト</a>の表より。</p>
+<div class="table"><table><tbody><tr><td>機能</td><td>キー</td><td>覚え方</td></tr><tr><td>ann</td><td>Z</td><td>Aの下</td></tr><tr><td>inn</td><td>K</td><td>Iの下</td></tr><tr><td>unn</td><td>J</td><td>Uの下</td></tr><tr><td>enn</td><td>D</td><td>Eの下</td></tr><tr><td>onn</td><td>L</td><td>Oの下</td></tr></tbody></table></div>
+<p>下記のような割り当てを行いました。</p>
+<div class="table"><table><tbody><tr><td></td><td>k</td><td>s</td><td>t</td><td>ts</td><td>n</td><td>h</td><td>f</td><td>m</td><td>y</td><td>r</td><td>w</td></tr><tr><td>z</td><td>かん</td><td>さん</td><td>たん</td><td></td><td>なん</td><td>はん</td><td>ふぁん</td><td>まん</td><td>やん</td><td>らん</td><td>わん</td></tr><tr><td>k</td><td>きん</td><td>しん</td><td>ちん</td><td></td><td>にん</td><td>ひん</td><td>ふぃん</td><td>みん</td><td></td><td>りん</td><td>うぃん</td></tr><tr><td>j</td><td>くん</td><td>すん</td><td>つん</td><td>つん</td><td>ぬん</td><td>ふん</td><td>ふん</td><td>むん</td><td>ゆん</td><td>るん</td><td></td></tr><tr><td>d</td><td>けん</td><td>せん</td><td>てん</td><td></td><td>ねん</td><td>へん</td><td>ふぇん</td><td>めん</td><td></td><td>れん</td><td>うぇん</td></tr><tr><td>l</td><td>こん</td><td>そん</td><td>とん</td><td></td><td>のん</td><td>ほん</td><td>ふぉん</td><td>もん</td><td>よん</td><td>ろん</td><td>うぉん</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>g</td><td>z</td><td>j</td><td>d</td><td>b</td><td>p</td></tr><tr><td>z</td><td>がん</td><td>ざん</td><td>じゃん</td><td>だん</td><td>ばん</td><td>ぱん</td></tr><tr><td>k</td><td>ぎん</td><td>じん</td><td>じん</td><td>ぢん</td><td>びん</td><td>ぴん</td></tr><tr><td>j</td><td>ぐん</td><td>ずん</td><td>じゅん</td><td>づん</td><td>ぶん</td><td>ぷん</td></tr><tr><td>d</td><td>げん</td><td>ぜん</td><td>じぇん</td><td>でん</td><td>べん</td><td>ぺん</td></tr><tr><td>l</td><td>ごん</td><td>ぞん</td><td>じょん</td><td>どん</td><td>ぼん</td><td>ぽん</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>ky</td><td>sy</td><td>ty</td><td>cy</td><td>ny</td><td>hy</td><td>my</td><td>ry</td><td>x</td></tr><tr><td>z</td><td>きゃん</td><td>しゃん</td><td>ちゃん</td><td>ちゃん</td><td>にゃん</td><td>ひゃん</td><td>みゃん</td><td>りゃん</td><td>しゃん</td></tr><tr><td>k</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>しん</td></tr><tr><td>j</td><td>きゅん</td><td>しゅん</td><td>ちゅん</td><td>ちゅん</td><td>にゅん</td><td>ひゅん</td><td>みゅん</td><td>りゅん</td><td>しゅん</td></tr><tr><td>d</td><td>きぇん</td><td>しぇん</td><td>ちぇん</td><td>ちぇん</td><td>にぇん</td><td>ひぇん</td><td>みぇん</td><td>りぇん</td><td>しぇん</td></tr><tr><td>l</td><td>きょん</td><td>しょん</td><td>ちょん</td><td>ちょん</td><td>にょん</td><td>ひょん</td><td>みょん</td><td>りょん</td><td>しょん</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>gy</td><td>zy</td><td>dy</td><td>by</td><td>py</td></tr><tr><td>z</td><td>ぎゃん</td><td>じゃん</td><td>ぢゃん</td><td>びゃん</td><td>ぴゃん</td></tr><tr><td>k</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>j</td><td>ぎゅん</td><td>じゅん</td><td>ぢゅん</td><td>びゅん</td><td>ぴゅん</td></tr><tr><td>d</td><td>ぎぇん</td><td>じぇん</td><td>ぢぇん</td><td>びぇん</td><td>ぴぇん</td></tr><tr><td>l</td><td>ぎょん</td><td>じょん</td><td>ぢょん</td><td>びょん</td><td>ぴょん</td></tr></tbody></table></div>
+<h3 id="二重母音拡張">二重母音拡張</h3>
+<p><a href="https://web.archive.org/web/20240720205500/http://hp.vector.co.jp/authors/VA002116/azik/azikinfo.htm">オリジナルサイト</a>の表より。</p>
+<div class="table"><table><tbody><tr><td>機能</td><td>キー</td><td>覚え方</td></tr><tr><td>ai</td><td>Q</td><td>Aの上隣り</td></tr><tr><td>uu</td><td>H</td><td>Uの斜め下隣り</td></tr><tr><td>ei</td><td>W</td><td>Eの左隣り</td></tr><tr><td>ou</td><td>P</td><td>Oの右隣り</td></tr></tbody></table></div>
+<p>下記のような割り当てを行いました。</p>
+<div class="table"><table><tbody><tr><td></td><td>k</td><td>s</td><td>t</td><td>ts</td><td>n</td><td>h</td><td>f</td><td>m</td><td>y</td><td>r</td><td>w</td></tr><tr><td>q</td><td>かい</td><td>さい</td><td>たい</td><td></td><td>ない</td><td>はい</td><td>ふぁい</td><td>まい</td><td>やい</td><td>らい</td><td>わい</td></tr><tr><td>h</td><td>くう</td><td>すう</td><td></td><td>つう</td><td>ぬう</td><td>ふう</td><td>ふう</td><td>むう</td><td>ゆう</td><td>るう</td><td>うぅ</td></tr><tr><td>w</td><td>けい</td><td>せい</td><td>てい</td><td></td><td>ねい</td><td>へい</td><td>ふぇい</td><td>めい</td><td>いぇい</td><td>れい</td><td>うぇい</td></tr><tr><td>p</td><td>こう</td><td>そう</td><td>とう</td><td></td><td>のう</td><td>ほう</td><td>ふぉー</td><td>もう</td><td>よう</td><td>ろう</td><td>うぉー</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>g</td><td>z</td><td>j</td><td>d</td><td>b</td><td>p</td></tr><tr><td>q</td><td>がい</td><td>ざい</td><td>じゃい</td><td>だい</td><td>ばい</td><td>ぱい</td></tr><tr><td>h</td><td>ぐう</td><td>ずう</td><td>じゅう</td><td></td><td>ぶう</td><td>ぷう</td></tr><tr><td>w</td><td>げい</td><td>ぜい</td><td>じぇい</td><td>でい</td><td>べい</td><td>ぺい</td></tr><tr><td>p</td><td>ごう</td><td>ぞう</td><td>じょう</td><td>どう</td><td>ぼう</td><td>ぽう</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>ky</td><td>sy</td><td>ty</td><td>cy</td><td>ny</td><td>hy</td><td>my</td><td>ry</td><td>x</td></tr><tr><td>q</td><td>きゃい</td><td>しゃい</td><td>ちゃい</td><td>ちゃい</td><td>にゃい</td><td>ひゃい</td><td>みゃい</td><td>りゃい</td><td>しゃい</td></tr><tr><td>h</td><td>きゅう</td><td>しゅう</td><td>ちゅう</td><td>ちゅう</td><td>にゅう</td><td>ひゅう</td><td>みゅう</td><td>りゅう</td><td>しゅう</td></tr><tr><td>w</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>p</td><td>きょう</td><td>しょう</td><td>ちょう</td><td>ちょう</td><td>にょう</td><td>ひょう</td><td>みょう</td><td>りょう</td><td>しょう</td></tr></tbody></table></div>
+<div class="table"><table><tbody><tr><td></td><td>gy</td><td>zy</td><td>dy</td><td>by</td><td>py</td></tr><tr><td>q</td><td>ぎゃい</td><td>じゃい</td><td>ぢゃい</td><td>びゃい</td><td>ぴゃい</td></tr><tr><td>h</td><td>ぎゅう</td><td>じゅう</td><td>ぢゅう</td><td>びゅう</td><td>ぴゅう</td></tr><tr><td>w</td><td>ぎぇい</td><td>じぇい</td><td>ぢぇい</td><td>びぇい</td><td>ぴぇい</td></tr><tr><td>p</td><td>ぎょう</td><td>じょう</td><td>ぢょう</td><td>びょう</td><td>ぴょう</td></tr></tbody></table></div>
+<h4 id="注">注</h4>
+<p>例外的に、「dhi」で「でぃ」と打ちたいので、「dh」には割り当てないようにしました。<br>
+「ディレクトリ」や「アイディア」など、「でぃ」は意外と使うことがわかりました。</p>
+<p>「th」も「ティッシュ」や「ティック」としたいので割り当てない。<br>
+そのかわり「tsh」で「つう」としてみます。</p>
+<hr>
+<h2 id="atokから削除">ATOKから削除</h2>
+<p>上記AZIKを設定するために、ATOKのデフォルト設定から下記を削除しています。という自分用のメモ。</p>
+<h3 id="l関係">「L」関係</h3>
+<p>「L」キーで「っ」を入力するようにしたので、下記は削除。</p>
+<div class="table"><table><tbody><tr><td>la</td><td>ぁ</td></tr><tr><td>li</td><td>ぃ</td></tr><tr><td>lu</td><td>ぅ</td></tr><tr><td>le</td><td>ぇ</td></tr><tr><td>lo</td><td>ぉ</td></tr><tr><td>lya</td><td>ゃ</td></tr><tr><td>lyi</td><td>ぃ</td></tr><tr><td>lyu</td><td>ゅ</td></tr><tr><td>lye</td><td>ぇ</td></tr><tr><td>lyo</td><td>ょ</td></tr><tr><td>lwa</td><td>ゎ</td></tr><tr><td>ltu</td><td>っ</td></tr><tr><td>ltsu</td><td>っ</td></tr><tr><td>lka</td><td>ヵ</td></tr><tr><td>lke</td><td>ヶ</td></tr></tbody></table></div>
+<h3 id="sh関係">「sh」関係</h3>
+<p>二重母音拡張で「sh」を「すう」に設定したので、下記を削除。</p>
+<p>しゃ行は、子音キー「x」で入力できるように設定しています。具体的には上の「しゃ行」参照。</p>
+<div class="table"><table><tbody><tr><td>sha</td><td>しゃ</td></tr><tr><td>shi</td><td>し</td></tr><tr><td>shu</td><td>しゅ</td></tr><tr><td>she</td><td>しぇ</td></tr><tr><td>sho</td><td>しょ</td></tr></tbody></table></div>
+<h3 id="w関係">「w」関係</h3>
+<p>二重母音拡張で「w」を「ei」に設定したので、下記を削除。</p>
+<p>こちらは、入力する機会があんまりなさそうなので、ただ削除しています。</p>
+<div class="table"><table><tbody><tr><td>kwa</td><td>くぁ</td></tr><tr><td>gwa</td><td>ぐぁ</td></tr><tr><td>twu</td><td>とぅ</td></tr><tr><td>dwu</td><td>どぅ</td></tr></tbody></table></div>
+<h3 id="x関係">「x」関係</h3>
+<p>「xk」を「しん」に当てた都合で下記を削除。</p>
+<p>「xk」の方も、消した方も、どちらも使わない気もしますが。</p>
+<div class="table"><table><tbody><tr><td>xka</td><td>ヵ</td></tr><tr><td>xke</td><td>ヶ</td></tr></tbody></table></div>
+<hr>
+<h2 id="実装ログ">実装ログ</h2>
+<p>上記を一つずつ加えていく単純作業。</p>
+<h3 id="2025年1月3日">2025年1月3日</h3>
+<p class="file"><a href="../../memo/azik/atok-azik01.txt" download="ATOKスタイルAZIK01(ローマ字出力).txt"><span>ATOKスタイルAZIK01(ローマ字出力).txt</span></a></p>
+
+<p class="file"><a href="../../memo/azik/StUser0.plist" download="StUser0.plist"><span>StUser0.plist</span></a></p>
+
+<h4 id="atokのキーローマ字スタイル">ATOKの「キー・ローマ字スタイル」</h4>
+<p>ATOKの「キー・ローマ字スタイル」は「ATOK Sync」で同期されないみたいなので、他のPCで同じような日本語入力環境にするには、手動で設定する必要がありそうです。</p>
+<p>Macの場合、ユーザ定義の「キー・ローマ字スタイル」ファイルは下記の場所にあります。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">~/Library/Preferences/ATOK34/Styles/StUser0.plist</span></span></code></pre></div></figure>
+<p>ファイル名の数字部分は連番なので、自分の環境にあわせて適宜変更してファイルを置き換えればOKです。</p>
+<hr>
+<h2 id="とりあえず">とりあえず</h2>
+<p>まだ途中ですが、とりあえず一歩目の設定はここまで。この状態で少し使ってみようと思います。</p>
+<h3 id="メモ">メモ</h3>
+<p>AEの必要性。「かんがえる」</p>
+
+</div>
+</div>
+
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

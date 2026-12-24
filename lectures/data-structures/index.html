@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ構造とアルゴリズムの演習課題 | 松山研究室</title>
+<meta name="description" content="演習課題の概要 （１）５つのソートアルゴリズム（選択ソート、挿入ソート、ヒープソート、クイックソート、マージソート）を実装し、（２）プログラムの計算時間を計測してグラフを作成する。そして、（３）実行時間に関する考察を行い…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/data-structures/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/data-structures/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="データ構造とアルゴリズムの演習課題">
+<meta property="og:description" content="演習課題の概要 （１）５つのソートアルゴリズム（選択ソート、挿入ソート、ヒープソート、クイックソート、マージソート）を実装し、（２）プログラムの計算時間を計測してグラフを作成する。そして、（３）実行時間に関する考察を行い…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../">松山研究室</a></li><li><a href="../../lectures/">授業</a></li><li class="here" aria-current="page">データ構造とアルゴリズムの演習課題</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../diary/">日記</a><a href="../../lectures/" aria-current="true">授業</a><a href="../../cv/">CV</a><a href="../../profile/">Profile</a><a href="../../memo/">メモ</a><a href="../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>データ構造とアルゴリズムの演習課題</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#演習課題の概要">演習課題の概要</a></li>
+    <li><a href="#ソートプログラムの実装">ソートプログラムの実装</a>
+      <ul>
+        <li><a href="#はじめにやること">はじめにやること</a></li>
+        <li><a href="#選択ソートを実行する">選択ソートを実行する</a></li>
+        <li><a href="#パラメータを変更する">パラメータを変更する</a></li>
+        <li><a href="#入力データの作成方法を切り替える">入力データの作成方法を切り替える</a></li>
+        <li><a href="#他のソートアルゴリズムを実行する">他のソートアルゴリズムを実行する</a></li>
+        <li><a href="#４つのソートアルゴリズムを実装する">４つのソートアルゴリズムを実装する</a></li>
+        <li><a href="#ヒープソートに関する補足">ヒープソートに関する補足</a></li>
+      </ul>
+    </li>
+    <li><a href="#計算時間の計測">計算時間の計測</a>
+      <ul>
+        <li><a href="#ａ５つのソートアルゴリズムの計算時間">Ａ．５つのソートアルゴリズムの計算時間</a></li>
+        <li><a href="#ｂ入力データの違いその１">Ｂ．入力データの違い（その１）</a></li>
+        <li><a href="#ｃ入力データの違いその２">Ｃ．入力データの違い（その２）</a></li>
+        <li><a href="#グラフの作成方法">グラフの作成方法</a></li>
+      </ul>
+    </li>
+    <li><a href="#レポート">レポート</a>
+      <ul>
+        <li><a href="#レポートの内容">レポートの内容</a></li>
+        <li><a href="#提出方法">提出方法</a></li>
+        <li><a href="#提出期限">提出期限</a></li>
+      </ul>
+    </li>
+    <li><a href="#授業アンケート">授業アンケート</a></li>
+    <li><a href="#期末試験">期末試験</a>
+      <ul>
+        <li><a href="#過去問">過去問</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<h2 id="演習課題の概要">演習課題の概要</h2>
+<p>（１）５つのソートアルゴリズム（選択ソート、挿入ソート、ヒープソート、クイックソート、マージソート）を実装し、（２）プログラムの計算時間を計測してグラフを作成する。そして、（３）実行時間に関する考察を行い、レポートを作成する。</p>
+<hr>
+<h2 id="ソートプログラムの実装">ソートプログラムの実装</h2>
+<h3 id="はじめにやること">はじめにやること</h3>
+<ol>
+<li>ホームディレクトリの下に、演習用のディレクトリ「<code>da</code>」を作成する。</li>
+<li>以下のファイルをダウンロードして、ディレクトリ「<code>da</code>」に配置する。</li>
+</ol>
+<p><strong>ヘッダファイル</strong></p>
+<p class="file"><a href="../../lectures/data-structures/sort.h" download="sort.h"><span>sort.h</span></a></p>
+
+<p><strong>メイン関数</strong></p>
+<p class="file"><a href="../../lectures/data-structures/sort-main.c" download="sort-main.c"><span>sort-main.c</span></a></p>
+
+<p><strong>データの生成と操作を行う関数</strong></p>
+<p class="file"><a href="../../lectures/data-structures/sort-funcs.c" download="sort-funcs.c"><span>sort-funcs.c</span></a></p>
+
+<p><strong>選択ソート</strong></p>
+<p class="file"><a href="../../lectures/data-structures/selectionsort.c" download="selectionsort.c"><span>selectionsort.c</span></a></p>
+
+<p><strong>挿入ソート（雛形のみ）</strong></p>
+<p class="file"><a href="../../lectures/data-structures/insertionsort.c" download="insertionsort.c"><span>insertionsort.c</span></a></p>
+
+<p><strong>ヒープソート（雛形のみ）</strong></p>
+<p class="file"><a href="../../lectures/data-structures/heapsort.c" download="heapsort.c"><span>heapsort.c</span></a></p>
+
+<p><strong>クイックソート（雛形のみ）</strong></p>
+<p class="file"><a href="../../lectures/data-structures/quicksort.c" download="quicksort.c"><span>quicksort.c</span></a></p>
+
+<p><strong>マージソート（雛形のみ）</strong></p>
+<p class="file"><a href="../../lectures/data-structures/mergesort.c" download="mergesort.c"><span>mergesort.c</span></a></p>
+
+<hr>
+<h3 id="選択ソートを実行する">選択ソートを実行する</h3>
+<p>選択ソート（<code>selectionsort.c</code>）を実行するには、次のようにコンパイルして実行する。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ cc sort-main.c sort-funcs.c selectionsort.c -o sort-main
+</span></span><span class="line"><span class="cl">$ ./sort-main</span></span></code></pre></div></figure>
+<hr>
+<h3 id="パラメータを変更する">パラメータを変更する</h3>
+<p><code>sort.h</code>を書き換えて、「データの個数<code>N</code>」と「反復回数<code>REP</code>」の値を変更してみましょう。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"> <span class="mi">9</span>  <span class="c1">// データの個数
+</span></span></span><span class="line"><span class="cl"><span class="mi">10</span>  <span class="err">#</span><span class="n">define</span> <span class="n">N</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="cl"><span class="mi">11</span>
+</span></span><span class="line"><span class="cl"><span class="mi">12</span>  <span class="c1">// 正確な計算時間を得るための反復回数
+</span></span></span><span class="line"><span class="cl"><span class="mi">13</span>  <span class="err">#</span><span class="n">define</span> <span class="n">REP</span> <span class="mi">3</span></span></span></code></pre></div></figure>
+<p><code>N</code>と<code>REP</code>の値を大きくすると、<code>sort-main.c</code>で行っているデータ表示が膨大になるので、その場合は表示の部分をコメントアウトしておくと良いです。</p>
+<hr>
+<h3 id="入力データの作成方法を切り替える">入力データの作成方法を切り替える</h3>
+<p><code>sort-main.c</code>を書き換えることで、入力データの作成方法を切り替えることができます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="mi">31</span>        <span class="c1">// **** データの入力
+</span></span></span><span class="line"><span class="cl"><span class="mi">32</span>        <span class="c1">// ランダム
+</span></span></span><span class="line"><span class="cl"><span class="mi">33</span>        <span class="nf">data_random</span><span class="p">(</span> <span class="n">N</span><span class="p">,</span> <span class="n">A</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="mi">34</span>        <span class="c1">// 昇順
+</span></span></span><span class="line"><span class="cl"><span class="mi">35</span>        <span class="c1">// data_ascending( N, A );
+</span></span></span><span class="line"><span class="cl"><span class="mi">36</span>        <span class="c1">// 降順
+</span></span></span><span class="line"><span class="cl"><span class="mi">37</span>        <span class="c1">// data_descending( N, A );
+</span></span></span></code></pre></div></figure>
+<p>それぞれの関数は、<code>sort-funcs.c</code>で定義されていますので確認してください。</p>
+<hr>
+<h3 id="他のソートアルゴリズムを実行する">他のソートアルゴリズムを実行する</h3>
+<p>他のソートアルゴリズムを実行するには、ファイル<code>sort-main.c</code>を書き換えます。</p>
+<p>下記は、挿入ソート（<code>insertionsort</code>）に切り替える例です。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="mi">48</span>        <span class="c1">// **** ソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">49</span>        <span class="c1">// アルゴリズム 5.1  選択ソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">50</span>        <span class="c1">// selectionsort( N, A );
+</span></span></span><span class="line"><span class="cl"><span class="mi">51</span>        <span class="c1">// アルゴリズム 5.2  挿入ソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">52</span>        <span class="nf">insertionsort</span><span class="p">(</span> <span class="n">N</span><span class="p">,</span> <span class="n">A</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="mi">53</span>        <span class="c1">// アルゴリズム 5.5  ヒープソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">54</span>        <span class="c1">// heapsort( N, A );
+</span></span></span><span class="line"><span class="cl"><span class="mi">55</span>        <span class="c1">// アルゴリズム 6.1  クイックソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">56</span>        <span class="c1">// quicksort( A, 0, N-1 );
+</span></span></span><span class="line"><span class="cl"><span class="mi">57</span>        <span class="c1">// アルゴリズム 7.3  マージソート
+</span></span></span><span class="line"><span class="cl"><span class="mi">58</span>        <span class="c1">// mergesort( A, 0, N-1 );
+</span></span></span></code></pre></div></figure>
+<p>コンパイルするファイルも変更してください。<br>
+挿入ソート（<code>insertionsort.c</code>）の場合は下記となります。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ cc sort-main.c sort-funcs.c insertionsort.c -o sort-main
+</span></span><span class="line"><span class="cl">$ ./sort-main</span></span></code></pre></div></figure>
+<hr>
+<h3 id="４つのソートアルゴリズムを実装する">４つのソートアルゴリズムを実装する</h3>
+<p>選択ソートはすでに実装されていますが、以下の４つのソートは未実装の状態です。</p>
+<ul>
+<li>挿入ソート</li>
+<li>ヒープソート</li>
+<li>クイックソート</li>
+<li>マージソート</li>
+</ul>
+<p>教科書を参考にしてプログラムを作成してください。</p>
+<hr>
+<h3 id="ヒープソートに関する補足">ヒープソートに関する補足</h3>
+<p>教科書のヒープソート（アルゴリズム5.4）にある、関数<code>delete_maximum</code>の具体的な実装例を以下に掲載します。</p>
+<p><strong>関数 delete_maximum</strong></p>
+<p class="file"><a href="../../lectures/data-structures/delete_maximum.c" download="delete_maximum.c"><span>delete_maximum.c</span></a></p>
+
+<p>教科書には、関数の最初のところに「<code>T[1]を出力;</code>」と書かれています。ここで、もし、このタイミングで <code>return(T[1]);</code> のように書くと、関数の実行が終わってしまいます。そこで、実装例では、最初のところで <code>T[1]</code> の値を変数 <code>max</code> に代入しておいて、最後のところで <code>return(max);</code> として値を返しています。</p>
+<p>なお、教科書には、「<code>アルゴリズムを終了;</code>」が２つあります。この実装方法として、それぞれの該当する場所で <code>return(max);</code> としても構わないのですが、この実装例では、それぞれの該当する場所で <code>break;</code> によって <code>while</code> ループを抜けて、最後のところで <code>return(max);</code> しています。</p>
+<hr>
+<h2 id="計算時間の計測">計算時間の計測</h2>
+<p>計算時間を計測して、グラフを作成してください。<br>
+グラフは、横軸をデータサイズ [個]、縦軸を計算時間 [秒] にすること。</p>
+<h3 id="ａ５つのソートアルゴリズムの計算時間">Ａ．５つのソートアルゴリズムの計算時間</h3>
+<p>教科書 p.70 図6.7 のようなデータサイズと計算時間のグラフを作成する。<br>
+入力データ作成は「ランダム」で行うこと。</p>
+<ul>
+<li>５つのアルゴリズム全てを比較 → <span class="red"><strong>グラフA-1</strong></span></li>
+<li>時間計算量が <code>O (n log n)</code> である３つのソートアルゴリズム（ヒープソート、クイックソート、マージソート）を比較 → <span class="red"><strong>グラフA-2</strong></span></li>
+</ul>
+<h3 id="ｂ入力データの違いその１">Ｂ．入力データの違い（その１）</h3>
+<p>クイックソート以外の４つのアルゴリズムについて、入力データの違いが計算時間にどのように影響するかを調べる。</p>
+<p>それぞれのアルゴリズムに対して、入力データの作成方法「ランダム」「昇順」「降順」それぞれについて計算時間を測定し、データサイズと計算時間のグラフを作成する。</p>
+<ul>
+<li>選択ソート（「ランダム」「昇順」「降順」の結果を載せる） → <span class="red"><strong>グラフB-1</strong></span></li>
+<li>挿入ソート（同上） → <span class="red"><strong>グラフB-2</strong></span></li>
+<li>ヒープソート（同上） → <span class="red"><strong>グラフB-3</strong></span></li>
+<li>マージソート（同上） → <span class="red"><strong>グラフB-4</strong></span></li>
+</ul>
+<h3 id="ｃ入力データの違いその２">Ｃ．入力データの違い（その２）</h3>
+<p>クイックソートについて、入力データの違いと、基準値の選び方の違いが計算時間にどのように影響するかを調べる。</p>
+<p>ソート対象のデータ <code>D[left], ..., D[right]</code>の中から基準値となるデータを選ぶ方法を変更して、データサイズと計算時間のグラフを作成する。</p>
+<ul>
+<li>データ <code>D[left], ..., D[right]</code> の中からランダムに選ぶ（そして、データ作成方法「ランダム」「昇順」「降順」の結果を載せる） → <span class="red"><strong>グラフC-1</strong></span></li>
+<li>真ん中のデータ <code>D[(left+right)/2]</code>を選ぶ（同上） → <span class="red"><strong>グラフC-2</strong></span></li>
+<li>３つのデータ <code>D[left], D[(left+right)/2], D[right]</code> を大きさの順に並べて中央のデータを選ぶ（同上） → <span class="red"><strong>グラフC-3</strong></span></li>
+<li>左端のデータ <code>D[left]</code> を選ぶ（同上） → <span class="red"><strong>グラフC-4</strong></span></li>
+<li>右端のデータ <code>D[right]</code> を選ぶ（同上） → <span class="red"><strong>グラフC-5</strong></span></li>
+</ul>
+<h3 id="グラフの作成方法">グラフの作成方法</h3>
+<p>グラフはどのような方法で作成しても構いません。</p>
+<p>Excelを使用する場合は、「Excel 折れ線グラフ」で検索すると、作り方を見ることができます。</p>
+<hr>
+<h2 id="レポート">レポート</h2>
+<h3 id="レポートの内容">レポートの内容</h3>
+<p>以下の内容を記載したレポートを作成してください。</p>
+<ul>
+<li>上記の「計算時間の計測Ａ, Ｂ, Ｃ」で作成したグラフを掲載し、グラフに基づく考察を書いてください。</li>
+<li>プログラムのソースコードをレポートの最後に掲載してください。自分で書いたファイル（挿入ソート、ヒープソート、クイックソート、マージソート）だけで良いです。</li>
+<li>レポートの表紙に、科目名「データ構造とアルゴリズム」と入学年度、学籍番号、氏名を忘れずに書く。</li>
+</ul>
+<h3 id="提出方法">提出方法</h3>
+<p>上記の内容を１つのＰＤＦファイルにして、<a href="https://lms.iwate-u.ac.jp/">WebClass</a>で提出してください。</p>
+<p>ソースコードも別のファイルにはせずに、まとめて１つのＰＤＦファイルにしてください。</p>
+<h3 id="提出期限">提出期限</h3>
+<p>レポートの提出期限は２０２７年２月２日（火）です。</p>
+<p><span class="red">単位を取得するためにはレポートの提出が必要です。レポートが未提出の場合は単位を取得できません。</span></p>
+<hr>
+<h2 id="授業アンケート">授業アンケート</h2>
+<p>授業アンケートへの回答をお願いします。</p>
+<p>回答は<a href="https://lms.iwate-u.ac.jp/">WebClass</a>で行うことができると思います。</p>
+<p>回答期間は２０２７年１月？？日（？）〜２０２７年２月？？日（？）です。</p>
+<hr>
+<h2 id="期末試験">期末試験</h2>
+<p>試験は、<br>
+２０２７年２月２日（火）２時限（１０：３０〜１２：１０）<br>
+４号館西棟１０６<br>
+で実施します。</p>
+<p>教科書やノートなどの参照は禁止です。</p>
+<h3 id="過去問">過去問</h3>
+<p>2023年度の問題</p>
+<p class="file"><a href="../../lectures/data-structures/da_exam_2023.pdf" download="da_exam_2023.pdf"><span>da_exam_2023.pdf</span></a></p>
+
+<p>2024年度の問題</p>
+<p class="file"><a href="../../lectures/data-structures/da_exam_2024.pdf" download="da_exam_2024.pdf"><span>da_exam_2024.pdf</span></a></p>
+
+<p>2025年度の問題</p>
+<p class="file"><a href="../../lectures/data-structures/da_exam_2025.pdf" download="da_exam_2025.pdf"><span>da_exam_2025.pdf</span></a></p>
+
+
+</div>
+</div>
+
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

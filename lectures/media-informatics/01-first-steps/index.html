@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>１．まずは手を動かしてみよう | 松山研究室</title>
+<meta name="description" content="「メディア情報学」今週から３回分を担当する松山です。よろしくお願いします。 さて、ここではコンピューターをメディア、すなわち、情報を伝達するツールとして考えてみたいと思います。 コンピューターはプログラムで動作するもので…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/media-informatics/01-first-steps/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/media-informatics/01-first-steps/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="１．まずは手を動かしてみよう">
+<meta property="og:description" content="「メディア情報学」今週から３回分を担当する松山です。よろしくお願いします。 さて、ここではコンピューターをメディア、すなわち、情報を伝達するツールとして考えてみたいと思います。 コンピューターはプログラムで動作するもので…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/media-informatics/">メディア情報学</a></li><li class="here" aria-current="page">１．まずは手を動かしてみよう</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>１．まずは手を動かしてみよう</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#p5js-ウェブエディタ">p5.js ウェブエディタ</a></li>
+    <li><a href="#プログラムの実行">プログラムの実行</a></li>
+    <li><a href="#プログラムの停止">プログラムの停止</a></li>
+    <li><a href="#最初のプログラムを触ってみる">最初のプログラムを触ってみる</a>
+      <ul>
+        <li><a href="#キャンバスの大きさを変えてみる">キャンバスの大きさを変えてみる</a></li>
+        <li><a href="#背景色塗りつぶしの色を変えてみる">背景色（塗りつぶしの色）を変えてみる</a></li>
+      </ul>
+    </li>
+    <li><a href="#図形を描く">図形を描く</a>
+      <ul>
+        <li><a href="#円の描き方">円の描き方</a></li>
+        <li><a href="#座標系">座標系</a></li>
+        <li><a href="#複数の図形">複数の図形</a></li>
+        <li><a href="#図形の重なり順">図形の重なり順</a></li>
+      </ul>
+    </li>
+    <li><a href="#色の指定">色の指定</a>
+      <ul>
+        <li><a href="#図形の塗りつぶし色">図形の塗りつぶし色</a></li>
+        <li><a href="#枠線の色">枠線の色</a></li>
+      </ul>
+    </li>
+    <li><a href="#コメント">コメント</a></li>
+    <li><a href="#色の違う複数の図形を描く">色の違う複数の図形を描く</a></li>
+    <li><a href="#関数と引数">関数と引数</a></li>
+    <li><a href="#基礎的な描画関数">基礎的な描画関数</a>
+      <ul>
+        <li><a href="#長方形-rect">長方形 rect()</a></li>
+        <li><a href="#線分-line">線分 line()</a></li>
+        <li><a href="#テキスト-text">テキスト text()</a></li>
+      </ul>
+    </li>
+    <li><a href="#マウス入力">マウス入力</a></li>
+    <li><a href="#プログラムの構造">プログラムの構造</a></li>
+    <li><a href="#マウス入力を扱うプログラムの練習">マウス入力を扱うプログラムの練習</a></li>
+    <li><a href="#コンピューターメディア">コンピューターメディア</a></li>
+    <li><a href="#作成したプログラムの保存">作成したプログラムの保存</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>「メディア情報学」今週から３回分を担当する松山です。よろしくお願いします。</p>
+<p>さて、ここではコンピューターをメディア、すなわち、情報を伝達するツールとして考えてみたいと思います。</p>
+<p>コンピューターはプログラムで動作するものであることから、まずは、みなさんにも簡単なプログラミングを用いた情報表現を体験してもらいたいと思います。</p>
+<p>今回は、「p5.js（ピー・ファイブ・ドット・ジェー・エスと読みます）」というプログラミングツールを使ってみるところからはじめましょう。まずは習うより慣れろということで。</p>
+<p>プログラムはコピー＆ペーストせず、自分の手（キーボード入力）で書いてみてください。実際に書いてみることで、理解しやすくなると思います。</p>
+<p>では、はじめましょう。</p>
+<hr>
+<h2 id="p5js-ウェブエディタ">p5.js ウェブエディタ</h2>
+<p>まずは、ブラウザを開いて、下記URLのWebサイトにアクセスしてください。</p>
+<p><a href="https://p5js.org/">p5js.org</a></p>
+<p>すると、下図のようなWebサイトが表示されると思います。</p>
+<figure class="img" style="--w:336px;--r:1.6766355140186915">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img001_hu_b919151f153f2be9.webp"><img src="../../../lectures/media-informatics/01-first-steps/img001_hu_c5891a52875689c4.webp" srcset="../../../lectures/media-informatics/01-first-steps/img001_hu_526041364c590ebd.webp 480w, ../../../lectures/media-informatics/01-first-steps/img001_hu_3ea9d5d1027d1c0a.webp 960w, ../../../lectures/media-informatics/01-first-steps/img001_hu_c5891a52875689c4.webp 1600w" sizes="(max-width: 600px) 92vw, 336px" width="1794" height="1070" alt="" loading="lazy" decoding="async"></a><figcaption>Webサイト <a href="https://p5js.org">p5js.org</a> のスクリーンショット</figcaption></figure><p>ページ左下にある「&lt;/&gt; Start Coding」ボタンを押してください。</p>
+<figure class="img" style="--w:192px;--r:3.6">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img002.png"><img src="../../../lectures/media-informatics/01-first-steps/img002.png" width="324" height="90" alt="" loading="lazy" decoding="async"></a><figcaption>こんなボタンを押す</figcaption></figure><p>すると、下のような画面が表示されると思います。</p>
+<figure class="img" style="--w:432px;--r:1.3937125748502994">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img003_hu_1972572874c2d9a2.webp"><img src="../../../lectures/media-informatics/01-first-steps/img003_hu_7453969db000947f.webp" srcset="../../../lectures/media-informatics/01-first-steps/img003_hu_8f79dc644d1d933e.webp 480w, ../../../lectures/media-informatics/01-first-steps/img003_hu_347f381326a72cec.webp 960w, ../../../lectures/media-informatics/01-first-steps/img003_hu_7453969db000947f.webp 1600w" sizes="(max-width: 600px) 92vw, 432px" width="1862" height="1336" alt="" loading="lazy" decoding="async"></a><figcaption>p5.js ウェブエディタのスクリーンショット</figcaption></figure><p>これは、「p5.js ウェブエディタ（Web Editor）」と呼ばれる、ブラウザ上で動作する p5.js の開発環境です。</p>
+<p>これで、プログラミングを行う準備が完了しました。</p>
+<hr>
+<h2 id="プログラムの実行">プログラムの実行</h2>
+<p>さて、とりあえずプログラムを実行してみましょう。</p>
+<p>左上にある「▷」ボタンを押すとプログラムが実行されます。</p>
+<figure class="img" style="--w:432px;--r:1.288702928870293">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img004_hu_4f374702f5d67183.webp"><img src="../../../lectures/media-informatics/01-first-steps/img004_hu_fb06112400313dbf.webp" srcset="../../../lectures/media-informatics/01-first-steps/img004_hu_f6bd2dd01fa7fca0.webp 480w, ../../../lectures/media-informatics/01-first-steps/img004_hu_2a581fcfa7a1f41d.webp 960w, ../../../lectures/media-informatics/01-first-steps/img004_hu_fb06112400313dbf.webp 1600w" sizes="(max-width: 600px) 92vw, 432px" width="1848" height="1434" alt="" loading="lazy" decoding="async"></a><figcaption>「▷」ボタンを押すと、プログラムが実行される</figcaption></figure><h2 id="プログラムの停止">プログラムの停止</h2>
+<p>プログラムの停止は、「▷」の隣にある「□」ボタンを押します。</p>
+<hr>
+<h2 id="最初のプログラムを触ってみる">最初のプログラムを触ってみる</h2>
+<p>最初に、下記のようなプログラムが書かれています。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/_On25p74W">EmptyProject by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>EmptyProject</figcaption><div class="highlight" caption="EmptyProject"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>これは、「サイズ 400 x 400 ピクセルの画面領域（キャンバスと呼びます）を、明るめの灰色で塗りつぶす」というプログラムです。</p>
+<p>以下、プログラムを変更して、その内容を確かめてみましょう。</p>
+<h3 id="キャンバスの大きさを変えてみる">キャンバスの大きさを変えてみる</h3>
+<p>プログラムの2行目 <code>createCanvas(400, 400);</code> は、キャンバスの大きさを指定しているところです。</p>
+<p>この <code>(400, 400)</code> の数値を変更すると、キャンバスの大きさが変更されます。</p>
+<p>以下のように数値を変更してからプログラムを実行して、キャンバス（灰色領域）の大きさが変化しているかを確認してみましょう。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><figcaption>キャンバスの大きさを 400 x 300 ピクセルに変更</figcaption><div class="highlight" caption="キャンバスの大きさを 400 x 300 ピクセルに変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><figcaption>キャンバスの大きさを 600 x 400 ピクセルに変更</figcaption><div class="highlight" caption="キャンバスの大きさを 600 x 400 ピクセルに変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<h3 id="背景色塗りつぶしの色を変えてみる">背景色（塗りつぶしの色）を変えてみる</h3>
+<p>プログラムの6行目 <code>background(220);</code> は、背景の色を指定しているところです。</p>
+<p>この <code>(220)</code> の数値を変更すると、背景色を変更することができます。</p>
+<p>以下のように数値を変更してからプログラムを実行して、塗りつぶしの色が変わっていることを確認してみましょう。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><figcaption>背景色を黒に変更</figcaption><div class="highlight" caption="背景色を黒に変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><figcaption>背景色を白に変更</figcaption><div class="highlight" caption="背景色を白に変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<p>背景色の数値は <code>0</code> から <code>255</code> までの数値を指定できます。<code>0</code> は黒で、 <code>255</code> は白。その間の数値はグレーの色で、数値が大きいほど明るい色になります。</p>
+<p>また、次のように、数値を 3 つ指定することができます。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><figcaption>背景色を赤に変更</figcaption><div class="highlight" caption="背景色を赤に変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><figcaption>背景色を青に変更</figcaption><div class="highlight" caption="背景色を青に変更"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<p>色の指定は、<code>(R, G, B)</code> すなわち、赤（Red）、緑（Green）、青（Blue）の強さを <code>0</code> から <code>255</code> までの数値でそれぞれ指定します。</p>
+<p>例えば、Google の<a href="https://www.google.com/search?q=%E3%82%AB%E3%83%A9%E3%83%BC%E9%81%B8%E6%8A%9E%E3%83%84%E3%83%BC%E3%83%AB">カラー選択ツール</a>を使えば、実際の色と数値との対応を見ることができます。</p>
+<p><a href="https://www.google.com/search?q=%E3%82%AB%E3%83%A9%E3%83%BC%E9%81%B8%E6%8A%9E%E3%83%84%E3%83%BC%E3%83%AB">カラー選択ツール</a></p>
+<figure class="img" style="--w:480px;--r:1.4570815450643777">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/imt005_hu_f69d44a59f3b36e8.webp"><img src="../../../lectures/media-informatics/01-first-steps/imt005_hu_959d1094b7ba861b.webp" srcset="../../../lectures/media-informatics/01-first-steps/imt005_hu_eea471078ad6d136.webp 480w, ../../../lectures/media-informatics/01-first-steps/imt005_hu_cc4641463b24091.webp 960w, ../../../lectures/media-informatics/01-first-steps/imt005_hu_959d1094b7ba861b.webp 1358w" sizes="(max-width: 600px) 92vw, 480px" width="1358" height="932" alt="" loading="lazy" decoding="async"></a><figcaption>色見本の例。好きな色を選んで、左下の「RGB」の数値を使えば、その色を表示することができる。この例の場合は (207, 150, 19) 。</figcaption></figure><hr>
+<h2 id="図形を描く">図形を描く</h2>
+<p>図形を描いてみます。まずは円から。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/fJGOx4i0k">Draw-Circle-01 by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>Draw Circle 01</figcaption><div class="highlight" caption="Draw Circle 01"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:0.995">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img006_hu_257f019ca1588563.webp"><img src="../../../lectures/media-informatics/01-first-steps/img006_hu_2d48cdc930a81b3b.webp" srcset="../../../lectures/media-informatics/01-first-steps/img006_hu_f69e33583c4a4e7b.webp 480w, ../../../lectures/media-informatics/01-first-steps/img006_hu_2d48cdc930a81b3b.webp 796w" sizes="(max-width: 600px) 92vw, 240px" width="796" height="800" alt="" loading="lazy" decoding="async"></a><figcaption>Draw Circle 01 の実行結果</figcaption></figure><h3 id="円の描き方">円の描き方</h3>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span></span></span></code></pre></div></figure>
+<p>は、「左から100ピクセル、上から100ピクセルの位置を中心として、直径40ピクセルの円を描く」プログラムです。</p>
+<hr>
+<h3 id="座標系">座標系</h3>
+<div class="cols">
+<div class="col" style="flex-grow:106.2">
+<p>図形は座標を使って位置や大きさを指定します。</p>
+<p>p5.js における画面の座標系は右図の通りです。</p>
+<p>キャンバスの左上が原点（0, 0）で、x 軸は右方向へ、y 軸は下方向へと伸びていることに注意してください。</p>
+<p>たとえば、円をより下方に描画したい場合は、</p>
+</div>
+<div class="col" style="flex-grow:37.5">
+<figure class="img" style="--w:384px;--r:1.4290171606864275">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/fig01_hu_f65508951d3250b2.webp"><img src="../../../lectures/media-informatics/01-first-steps/fig01_hu_6e879082c640841e.webp" srcset="../../../lectures/media-informatics/01-first-steps/fig01_hu_add99b06c335857c.webp 480w, ../../../lectures/media-informatics/01-first-steps/fig01_hu_6e879082c640841e.webp 916w" sizes="(max-width: 600px) 92vw, 384px" width="916" height="641" alt="" loading="lazy" decoding="async"></a><figcaption>p5.js のスクリーン座標系</figcaption></figure>
+</div>
+</div>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span></span></span></code></pre></div></figure>
+<p>のように、y 座標の値を大きくします。他にも、数値を変更して、その動作を確認してください。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<hr>
+<h3 id="複数の図形">複数の図形</h3>
+<p>複数の円を描くときは、次のように複数行のプログラムを書きます。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/2zWwg6WQm">Draw-Circle-02 by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>Draw Circle 02</figcaption><div class="highlight" caption="Draw Circle 02"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:240px;--r:0.9974747474747475">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img007_hu_cddfd894192da311.webp"><img src="../../../lectures/media-informatics/01-first-steps/img007_hu_f65035a845cac886.webp" srcset="../../../lectures/media-informatics/01-first-steps/img007_hu_6afd7f6a4ad2090f.webp 480w, ../../../lectures/media-informatics/01-first-steps/img007_hu_f65035a845cac886.webp 790w" sizes="(max-width: 600px) 92vw, 240px" width="790" height="792" alt="" loading="lazy" decoding="async"></a><figcaption>Draw Circle 02 の実行結果</figcaption></figure><hr>
+<h3 id="図形の重なり順">図形の重なり順</h3>
+<p>基本的に、プログラムは上から順に実行されます。<br>
+複数の円を描くときは、図形は上書きされるように描かれていきます。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1.5808823529411764">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img008a.png"><img src="../../../lectures/media-informatics/01-first-steps/img008a.png" width="430" height="272" alt="" loading="lazy" decoding="async"></a><figcaption>図形の重なり例1</figcaption></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1.5538461538461539">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img008b.png"><img src="../../../lectures/media-informatics/01-first-steps/img008b.png" width="404" height="260" alt="" loading="lazy" decoding="async"></a><figcaption>図形の重なり例2</figcaption></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span></span></span></code></pre></div></figure>
+<figure class="img" style="--w:192px;--r:1.64">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img008c.png"><img src="../../../lectures/media-informatics/01-first-steps/img008c.png" width="410" height="250" alt="" loading="lazy" decoding="async"></a><figcaption>図形の重なり例3</figcaption></figure>
+</div>
+</div>
+<hr>
+<h2 id="色の指定">色の指定</h2>
+<h3 id="図形の塗りつぶし色">図形の塗りつぶし色</h3>
+<p><a href="https://p5js.org/reference/p5/fill/"><code>fill()</code></a> 関数を使うと、図形の塗りつぶし色を設定することができます。</p>
+<p><a href="https://p5js.org/reference/p5/noFill/"><code>noFill()</code></a> で、塗りつぶさないこともできます。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">188</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">noFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<hr>
+<h3 id="枠線の色">枠線の色</h3>
+<p><a href="https://p5js.org/reference/p5/stroke/"><code>stroke()</code></a> 関数を使うと、枠線の色を設定することができます。</p>
+<p><a href="https://p5js.org/reference/p5/noStroke/"><code>noStroke()</code></a> で、枠線を無しにすることもできます。</p>
+<div class="cols">
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">stroke</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">188</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">stroke</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">188</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+<div class="col">
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">noStroke</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">188</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+</div>
+</div>
+<hr>
+<h2 id="コメント">コメント</h2>
+<p>プログラム中の <code>//</code> は「コメント」といいます。<br>
+<code>//</code> から行末までの部分はプログラムとは見なされないので、好きな文章を書くことができます。</p>
+<p><a href="https://editor.p5js.org/m18u/sketches/lRnF8bIM7">Hinomaru by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>Hinomaru</figcaption><div class="highlight" caption="Hinomaru"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="c1">//
+</span></span></span><span class="line"><span class="cl"><span class="c1">// 日本国旗を描くプログラム
+</span></span></span><span class="line"><span class="cl"><span class="c1">//
+</span></span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>  <span class="c1">// キャンバスサイズ指定
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>         <span class="c1">// 背景色を白に
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">noStroke</span><span class="p">();</span>              <span class="c1">// 枠線なし
+</span></span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">188</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>        <span class="c1">// 赤で塗る
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">240</span><span class="p">);</span>   <span class="c1">// 円を描く
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="色の違う複数の図形を描く">色の違う複数の図形を描く</h2>
+<p>図形は、その時点までに最後に設定された色で塗られます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>         <span class="c1">// これ以降の図形は赤で塗られる
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>      <span class="c1">// 円を描く（赤）
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>     <span class="c1">// 円を描く（赤）
+</span></span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>         <span class="c1">// これ以降の図形は青で塗られる
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>     <span class="c1">// 円を描く（青）
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>    <span class="c1">// 円を描く（青）
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">225</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>枠線の色も同様です。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>      <span class="c1">// これ以降は赤で塗る
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">stroke</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>  <span class="c1">// これ以降は黄色の枠線
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>      <span class="c1">// これ以降は青で塗る
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">noStroke</span><span class="p">();</span>           <span class="c1">// これ以降は枠線なし
+</span></span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="関数と引数">関数と引数</h2>
+<p><code>circle()</code> や <code>createCanvas()</code> 、 <code>background()</code> 、 <code>fill()</code> などを「<strong>関数</strong>」とよびます。<br>
+また、<code>background(255);</code> の <code>255</code> や、 <code>circle(300, 200, 240);</code> の <code>300</code>, <code>200</code>, <code>240</code> のような、関数に与える値のことを「<strong>引数</strong>（ひきすう）」とよびます。</p>
+<hr>
+<h2 id="基礎的な描画関数">基礎的な描画関数</h2>
+<p>円だけでなく、他の図形も描いてみましょう。テキストも書けます。</p>
+<hr>
+<h3 id="長方形-rect">長方形 rect()</h3>
+<div class="cols">
+<div class="col" style="flex-grow:106.2">
+<p>長方形も描いてみます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">rect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">80</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>長方形は、左上の位置 (x, y) 、および、幅 w と高さ h を指定します。</p>
+</div>
+<div class="col" style="flex-grow:43.8">
+<figure class="img" style="--w:336px;--r:1.3790186125211505">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/fig03_hu_861225999192c70f.webp"><img src="../../../lectures/media-informatics/01-first-steps/fig03_hu_8d13f336a3794498.webp" srcset="../../../lectures/media-informatics/01-first-steps/fig03_hu_12b5f44a20fb08c7.webp 480w, ../../../lectures/media-informatics/01-first-steps/fig03_hu_8d13f336a3794498.webp 815w" sizes="(max-width: 600px) 92vw, 336px" width="815" height="591" alt="１．まずは手を動かしてみようの画像" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<hr>
+<h3 id="線分-line">線分 line()</h3>
+<div class="cols">
+<div class="col" style="flex-grow:118.8">
+<p>線を引きます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">line</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>線は、端点の座標 (x1, y1) と (x2, y2) を指定します。</p>
+</div>
+<div class="col" style="flex-grow:43.8">
+<figure class="img" style="--w:192px;--r:1.3874788494077834">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/fig02_hu_80a9376e8a853c42.webp"><img src="../../../lectures/media-informatics/01-first-steps/fig02_hu_2b5392195cfa4d86.webp" srcset="../../../lectures/media-informatics/01-first-steps/fig02_hu_48c9e87b49633e8b.webp 480w, ../../../lectures/media-informatics/01-first-steps/fig02_hu_2b5392195cfa4d86.webp 820w" sizes="(max-width: 600px) 92vw, 192px" width="820" height="591" alt="１．まずは手を動かしてみようの画像" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<hr>
+<h3 id="テキスト-text">テキスト text()</h3>
+<p><a href="https://p5js.org/reference/p5/text/"><code>text()</code></a> を使うと文字列を書くことができます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="s2">&#34;テキスト&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">120</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>文字の大きさは <a href="https://p5js.org/reference/p5/textSize/"><code>textSize()</code></a> で指定することができます。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">220</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">textSize</span><span class="p">(</span><span class="mi">32</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="s2">&#34;テキスト&#34;</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">120</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="マウス入力">マウス入力</h2>
+<p><a href="https://editor.p5js.org/m18u/sketches/1w9JjPMsV">Flaxen-apartment by m18u -p5.js Web Editor</a></p>
+<figure class="code"><figcaption>Mouse Circle</figcaption><div class="highlight" caption="Mouse Circle"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">circle</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>マウスの位置を中心とする円が描かれます。</p>
+<p>このプログラムを実行して、マウスを動かしてみてください。</p>
+<p>p5.js では、<code>mouseX</code> と <code>mouseY</code> と書くと、マウスの現在位置を知ることができます。この <code>mouseX</code> と <code>mouseY</code> の ”<code>X</code>” と ” <code>Y</code> ” は大文字です。p5.js では、大文字と小文字は区別されるので、大文字と小文字の違いに注意してください。</p>
+<hr>
+<h2 id="プログラムの構造">プログラムの構造</h2>
+<p>p5.js プログラムの構造は次の通りです。</p>
+<p><code>function setup() { }</code>：<code>{ }</code> の中に書かれたプログラムは、最初に一度だけ実行されます。<br>
+<code>function draw() { }</code>：<code>{ }</code> の中に書かれたプログラムは、繰り返し実行されます。</p>
+<p>上記のプログラムは、初期化として <code>createCanvas()</code> でキャンバスの大きさを指定しています。</p>
+<p>そして、繰り返し部分で、</p>
+<p>（１）背景色で塗りつぶす <code>background()</code><br>
+（２）マウスの位置に円を描く <code>circle()</code></p>
+<p>をくりかえしています。</p>
+<p>キャンバスの大きさのように、最初に一度だけ設定すれば良いものを <code>setup() { }</code> の中に書くのが、p5.js の流儀です。</p>
+<figure class="img" style="--w:672px;--r:4.535147392290249">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/img009_hu_9f26f623f205cc5c.webp"><img src="../../../lectures/media-informatics/01-first-steps/img009_hu_9a2d86c6c262fb5c.webp" srcset="../../../lectures/media-informatics/01-first-steps/img009_hu_adce7917242b0f63.webp 480w, ../../../lectures/media-informatics/01-first-steps/img009_hu_f07cb0f60a799ffc.webp 960w, ../../../lectures/media-informatics/01-first-steps/img009_hu_9a2d86c6c262fb5c.webp 1600w" sizes="(max-width: 600px) 92vw, 672px" width="2000" height="441" alt="" loading="lazy" decoding="async"></a><figcaption>p5.js プログラムの構造</figcaption></figure><hr>
+<h2 id="マウス入力を扱うプログラムの練習">マウス入力を扱うプログラムの練習</h2>
+<p>マウス入力を扱うプログラムの練習です。</p>
+<p>とりあえず動かしてみてください。</p>
+<p>いくつか未紹介のものも入っていますが、今はあまり気にせずに。</p>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">rect</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">strokeWeight</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">line</span><span class="p">(</span><span class="nx">mouseX</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">,</span> <span class="nx">mouseX</span><span class="o">+</span><span class="mi">20</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">line</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="o">+</span><span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">triangle</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">200</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<figure class="code"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">createCanvas</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">function</span> <span class="nx">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">background</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="nx">textSize</span><span class="p">(</span><span class="mi">64</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">text</span><span class="p">(</span><span class="kr">int</span><span class="p">(</span><span class="nx">mouseX</span><span class="p">),</span> <span class="nx">mouseX</span><span class="p">,</span> <span class="nx">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="コンピューターメディア">コンピューターメディア</h2>
+<p>さて、ここまでプログラミングに触れてみて、いかがでしたでしょうか？</p>
+<p>最後の方は、マウスで図形を動かすことができるようになりましたね。</p>
+<p>あらためて、コンピューターを情報を伝達するツールとして見てみましょう。</p>
+<p>コンピューターの登場以前には、こんな感じでマウスで図形を動かすことができる装置というのはありませんでした。</p>
+<p>これまでのメディア装置、例えばテレビは、情報の伝達が一方向だけであり、情報の受け手側から発信側に向けて、直接的に何か働きかけるようなことはできませんでした。</p>
+<p>これが、コンピューターの登場によって、情報の受け手すなわちユーザーの入力に応じて、提供側が提示する情報の状態を変化させることができます。しかもリアルタイムに。</p>
+<p>現在は、コンピューターやスマホの存在もあたりまえになってきて、今や意識する機会もあんまりないですが、この、ユーザーの入力に対するリアルタイムな応答こそが、メディアとしてのコンピューターの大きな特徴であると考えることができます。</p>
+<hr>
+<h2 id="作成したプログラムの保存">作成したプログラムの保存</h2>
+<p>今回は必須ではありませんが、p5.js にアカウントを作成すれば、自分で作ったプログラムを保存することができるようになります。</p>
+<p>他にも、（第３回目でちらっと出て来るのですが）自分の持っているファイルをアップロードできるようになり、より高度な使い方が可能になります。</p>
+<p>また、作ったプログラムを全世界に公開することもできます。しかも、ぜんぶ無料です。</p>
+<p>この授業自体は、アカウントを作成しなくてもできるようになっていますが、興味ありましたら、ぜひアカウントを作ってみて下さい。</p>
+<figure class="img" style="--w:336px;--r:1.3930817610062893">
+<a class="zoom" href="../../../lectures/media-informatics/01-first-steps/SignUp_annotated_hu_fa32dc258a81e4a8.webp"><img src="../../../lectures/media-informatics/01-first-steps/SignUp_annotated_hu_a6afffae4409853e.webp" srcset="../../../lectures/media-informatics/01-first-steps/SignUp_annotated_hu_5b47a62f00ded04d.webp 480w, ../../../lectures/media-informatics/01-first-steps/SignUp_annotated_hu_3425aff3914c5d92.webp 960w, ../../../lectures/media-informatics/01-first-steps/SignUp_annotated_hu_a6afffae4409853e.webp 1600w" sizes="(max-width: 600px) 92vw, 336px" width="1772" height="1272" alt="" loading="lazy" decoding="async"></a><figcaption>アカウントの作成は「Sign up」を押して、必要な項目を記入すればOKです。</figcaption></figure><hr>
+<p>今回はここまでです。おつかれさまでした。</p>
+
+</div>
+</div>
+<nav class="pager" aria-label="メディア情報学"><span></span><span><a href="../../../lectures/media-informatics/02-motion-and-reaction/" rel="next"><small>次</small>２．動きと反応をつくってみよう</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

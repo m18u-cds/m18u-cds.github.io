@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box2D | 松山研究室</title>
+<meta name="description" content="2D物理エンジンを使ってみる。 プロジェクト名は box2D とします。 Box2D アドオンを使用する Box2D アドオンを使用するための設定を行います。 Box2D アドオンが無い場合は、下記の手順を行ってください…">
+<link rel="canonical" href="https://m18u-cds.github.io/lectures/openframeworks/box2d/">
+<meta property="og:url" content="https://m18u-cds.github.io/lectures/openframeworks/box2d/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="松山研究室 | Crossover Design Studio">
+<meta property="og:title" content="Box2D">
+<meta property="og:description" content="2D物理エンジンを使ってみる。 プロジェクト名は box2D とします。 Box2D アドオンを使用する Box2D アドオンを使用するための設定を行います。 Box2D アドオンが無い場合は、下記の手順を行ってください…">
+<meta property="og:image" content="https://m18u-cds.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="松山研究室 | Crossover Design Studio 日記" href="../../../diary/index.xml">
+
+<meta name="color-scheme" content="light">
+<noscript><style>@media(max-width:640px){.menu-btn{display:none!important}.menu{display:flex!important;flex-basis:100%}}</style></noscript>
+<link rel="icon" type="image/png" href="../../../icons/lectures.166e9b60193e65608f528a15e77500286ba2f7fde546b540b0393ca5b9be3e8f.png">
+
+<link rel="stylesheet" href="../../../css/site.min.94e11675b36b48c766d4610de036922a5b3c5a16fb647d00a7ba336eaa50ebb9.css">
+</head>
+<body class="is-inner is-lectures">
+<a class="skip" href="#main">本文へ</a>
+<header class="site"><div class="bar">
+<nav class="path" aria-label="現在地"><ol><li><a href="../../../">松山研究室</a></li><li><a href="../../../lectures/">授業</a></li><li><a href="../../../lectures/openframeworks/">openFrameworksを使う</a></li><li class="here" aria-current="page">Box2D</li></ol></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M3 5.5h14M3 10h14M3 14.5h14"/><path class="i-close" d="M5 5l10 10M15 5 5 15"/></svg></button>
+<nav class="menu" aria-label="サイト内"><a href="../../../diary/">日記</a><a href="../../../lectures/" aria-current="true">授業</a><a href="../../../cv/">CV</a><a href="../../../profile/">Profile</a><a href="../../../memo/">メモ</a><a href="../../../sandbox/">Sandbox</a></nav>
+
+</div></header>
+
+<main id="main">
+<header class="title"><h1>Box2D</h1></header>
+
+<div class="page has-toc">
+<nav class="toc" aria-label="目次"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#box2d-アドオンを使用する">Box2D アドオンを使用する</a></li>
+    <li><a href="#円形のオブジェクトを作成する">円形のオブジェクトを作成する</a></li>
+    <li><a href="#長方形のオブジェクトを作成する">長方形のオブジェクトを作成する</a></li>
+    <li><a href="#重力の影響を受けないオブジェクト">重力の影響を受けないオブジェクト</a></li>
+    <li><a href="#重力の方向を変更できるようにする例">重力の方向を変更できるようにする例</a></li>
+    <li><a href="#マウスで壁を描けるようにする例">マウスで「壁」を描けるようにする例</a></li>
+    <li><a href="#全消し">全消し</a></li>
+    <li><a href="#マウスを引力源にする">マウスを引力源にする</a></li>
+    <li><a href="#画面外に出たオブジェクトを削除する">画面外に出たオブジェクトを削除する</a></li>
+  </ul>
+</nav></nav>
+<div class="prose">
+<p>2D物理エンジンを使ってみる。</p>
+<p>プロジェクト名は <code>box2D</code> とします。</p>
+<figure class="img" style="--w:288px;--r:1.2507817385866167">
+<a class="zoom" href="../../../lectures/openframeworks/box2d/box2d_hu_558230732c3d19cf.webp"><img src="../../../lectures/openframeworks/box2d/box2d_hu_b10f42b440b04b16.webp" srcset="../../../lectures/openframeworks/box2d/box2d_hu_b94731dcd5ead219.webp 480w, ../../../lectures/openframeworks/box2d/box2d_hu_d67ff4a061c7dd75.webp 960w, ../../../lectures/openframeworks/box2d/box2d_hu_b10f42b440b04b16.webp 1600w" sizes="(max-width: 600px) 92vw, 288px" width="2000" height="1599" alt="Box2Dの画像" loading="lazy" decoding="async"></a></figure><hr>
+<h2 id="box2d-アドオンを使用する">Box2D アドオンを使用する</h2>
+<p>Box2D アドオンを使用するための設定を行います。</p>
+<p>Box2D アドオンが無い場合は、下記の手順を行ってください。</p>
+<ul>
+<li>プログラムファイルをダウンロード：<a href="https://github.com/vanderlin/ofxBox2d">https://github.com/vanderlin/ofxBox2d</a></li>
+<li>ディレクトリの名前を変更：<code>ofxBox2d-master</code> → <code>ofxBox2d</code></li>
+<li>ディレクトリを移動：<code>&lt;openFrameworks&gt;/addons/ofxBox2d</code></li>
+<li><code>$ cd &lt;openFrameworks&gt;/addons</code> して <code>$ git clone https://github.com/vanderlin/ofxBox2d.git</code> でも OK だと思います。</li>
+</ul>
+<p>はじめに、<code>addons.make</code> ファイルに、以下の１行を記述します。</p>
+<figure class="code"><figcaption>addons.make</figcaption><div class="highlight" caption="addons.make"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="n">ofxBox2d</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="円形のオブジェクトを作成する">円形のオブジェクトを作成する</h2>
+<p>とりあえず動かしてみます。</p>
+<p>ヘッダファイル <code>ofApp.h</code> で、Box2D を使うために <code>ofxBox2d.h</code> をインクルードします。</p>
+<p>そして、Box2D を使うために必要なオブジェクトを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2d</span> <span class="n">box2d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">circles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>大文字・小文字に注意してください。また、<code>vector &lt;shared_ptr&lt;ofxBox2dCircle&gt; &gt; circles;</code> の <code>&gt; &gt;</code> 間のスペースは必要なようです。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetVerticalSync</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundHex</span><span class="p">(</span><span class="mh">0xfdefc2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">createBounds</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setFPS</span><span class="p">(</span><span class="mi">60</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0x90d4e3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>キーボードの <code>c</code> キーで、円形オブジェクトを作成するようにします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;c&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">circle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">circle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="長方形のオブジェクトを作成する">長方形のオブジェクトを作成する</h2>
+<p>今度は長方形のオブジェクトを作成してみます。</p>
+<p>円形オブジェクトと同様に、<code>ofApp.h</code> にオブジェクトを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2d</span> <span class="n">box2d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">circles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">boxes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>関数 <code>draw()</code> に、描画処理を記述します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0x90d4e3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">boxes</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0xe63b8b</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>キーボードの <code>b</code> キーで、長方形オブジェクトを作成するようにします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;c&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">circle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">circle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;b&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">w</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">h</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">box</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">box</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="重力の影響を受けないオブジェクト">重力の影響を受けないオブジェクト</h2>
+<p>重力の影響を受けないオブジェクトを作成することができます。</p>
+<p>これまでのオブジェクト作成方法でも良いのですが、今回は、新しいクラスを定義する方法もあわせてみてみます。</p>
+<p>新しく作成するクラスの名前を <code>CustomCircle</code> にします。</p>
+<p>はじめに、ヘッダファイル <code>CustomCircle.h</code> を作成し、以下のように記述します。</p>
+<figure class="code"><figcaption>CustomCircle.h</figcaption><div class="highlight" caption="CustomCircle.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#pragma once
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofMain.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">CustomCircle</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofxBox2dCircle</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofColor</span> <span class="n">color</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">CustomCircle</span><span class="p">(</span><span class="n">b2World</span><span class="o">*</span> <span class="n">world</span><span class="p">,</span> <span class="kt">float</span> <span class="n">x</span><span class="p">,</span> <span class="kt">float</span> <span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="kt">void</span> <span class="nf">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>次いで、<code>CustomCircle.cpp</code> を作成し、以下のように記述します。</p>
+<figure class="code"><figcaption>CustomCircle.cpp</figcaption><div class="highlight" caption="CustomCircle.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;CustomCircle.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">CustomCircle</span><span class="o">::</span><span class="n">CustomCircle</span><span class="p">(</span><span class="n">b2World</span><span class="o">*</span> <span class="n">world</span><span class="p">,</span> <span class="kt">float</span> <span class="n">x</span><span class="p">,</span> <span class="kt">float</span> <span class="n">y</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">setPhysics</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.31</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">setup</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span><span class="p">.</span><span class="n">r</span> <span class="o">=</span> <span class="mi">150</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span><span class="p">.</span><span class="n">g</span> <span class="o">=</span> <span class="mi">150</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">color</span><span class="p">.</span><span class="n">b</span> <span class="o">=</span> <span class="mi">150</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">CustomCircle</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kt">float</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">getRadius</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">ofPushMatrix</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofTranslate</span><span class="p">(</span><span class="n">getPosition</span><span class="p">().</span><span class="n">x</span><span class="p">,</span> <span class="n">getPosition</span><span class="p">().</span><span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofDrawCircle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">radius</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofPopMatrix</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>それでは、この <code>CustomCircle</code> を生成してみます。</p>
+<p>まずは、<code>ofApp.h</code> ヘッダファイルにオブジェクトを追加します。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;CustomCircle.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2d</span> <span class="n">box2d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">circles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">boxes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">customCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<p>関数 <code>draw()</code> に、描画処理を記述します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0x90d4e3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">boxes</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0xe63b8b</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">customCircles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>キーボードの <code>a</code> キーでオブジェクトを作成するようにします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;c&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">circle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">circle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;b&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">w</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">h</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">box</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">box</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;a&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">customCircle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">customCircle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="重力の方向を変更できるようにする例">重力の方向を変更できるようにする例</h2>
+<p>キーボードの上下左右キーで、重力の方向を変更できるようにしてみます。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;c&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">circle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">circle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;b&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">w</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">h</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">box</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">box</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;a&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">customCircle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">customCircle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_UP</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_DOWN</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_LEFT</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_RIGHT</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="マウスで壁を描けるようにする例">マウスで「壁」を描けるようにする例</h2>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;CustomCircle.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2d</span> <span class="n">box2d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">circles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">boxes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">customCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofPolyline</span> <span class="n">drawing</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2dEdge</span> <span class="n">edgeLine</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">draw</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0x90d4e3</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">boxes</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0xe63b8b</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">customCircles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofNoFill</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetHexColor</span><span class="p">(</span><span class="mh">0x444342</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">drawing</span><span class="p">.</span><span class="n">size</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">edgeLine</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">drawing</span><span class="p">.</span><span class="n">draw</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">mouseDragged</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="p">,</span> <span class="kt">int</span> <span class="n">y</span><span class="p">,</span> <span class="kt">int</span> <span class="n">button</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">drawing</span><span class="p">.</span><span class="n">addVertex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">mousePressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="p">,</span> <span class="kt">int</span> <span class="n">y</span><span class="p">,</span> <span class="kt">int</span> <span class="n">button</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">edgeLine</span><span class="p">.</span><span class="n">isBody</span><span class="p">())</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">drawing</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">edgeLine</span><span class="p">.</span><span class="n">destroy</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">drawing</span><span class="p">.</span><span class="n">addVertex</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">mouseReleased</span><span class="p">(</span><span class="kt">int</span> <span class="n">x</span><span class="p">,</span> <span class="kt">int</span> <span class="n">y</span><span class="p">,</span> <span class="kt">int</span> <span class="n">button</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">drawing</span><span class="p">.</span><span class="n">setClosed</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">drawing</span><span class="p">.</span><span class="n">simplify</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">edgeLine</span><span class="p">.</span><span class="n">addVertexes</span><span class="p">(</span><span class="n">drawing</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">edgeLine</span><span class="p">.</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">edgeLine</span><span class="p">.</span><span class="n">create</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">drawing</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="全消し">全消し</h2>
+<p>キーボードの <code>r</code> キーを押したら、これまで作成した要素を全部消すようにします。</p>
+<p>具体的には、３つの配列 <code>circles</code>, <code>boxes</code>, <code>customCircles</code> と <code>edgeLine</code> をクリアすればOKです。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;c&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">circle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circle</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">circle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;b&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">w</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="kt">float</span> <span class="n">h</span> <span class="o">=</span> <span class="n">ofRandom</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">box</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setPhysics</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">0.53</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box</span><span class="o">-&gt;</span><span class="n">setup</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">box</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;a&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">auto</span> <span class="n">customCircle</span> <span class="o">=</span> <span class="n">make_shared</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span><span class="p">(</span><span class="n">box2d</span><span class="p">.</span><span class="n">getWorld</span><span class="p">(),</span> <span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">customCircle</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_UP</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_DOWN</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_LEFT</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="n">OF_KEY_RIGHT</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;r&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">destroy</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="n">circles</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">boxes</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">boxes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">destroy</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="n">boxes</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">customCircles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">customCircles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">destroy</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">        <span class="n">customCircles</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">        <span class="n">edgeLine</span><span class="p">.</span><span class="n">destroy</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="マウスを引力源にする">マウスを引力源にする</h2>
+<p>まずはフラグ <code>bMouseForce</code> を作成します。初期値は <code>false</code> 。キーボードの <code>f</code> キーで切り替えできるようにします。</p>
+<figure class="code"><figcaption>ofApp.h</figcaption><div class="highlight" caption="ofApp.h"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;ofxBox2d.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&#34;CustomCircle.h&#34;</span><span class="cp">
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">ofApp</span> <span class="o">:</span> <span class="k">public</span> <span class="n">ofBaseApp</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">public</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2d</span> <span class="n">box2d</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">circles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ofxBox2dRect</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">boxes</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">vector</span> <span class="o">&lt;</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">CustomCircle</span><span class="o">&gt;</span> <span class="o">&gt;</span> <span class="n">customCircles</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">ofPolyline</span> <span class="n">drawing</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofxBox2dEdge</span> <span class="n">edgeLine</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="kt">bool</span> <span class="n">bMouseForce</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">};</span></span></span></code></pre></div></figure>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetVerticalSync</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundHex</span><span class="p">(</span><span class="mh">0xfdefc2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">createBounds</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ofGetWidth</span><span class="p">(),</span> <span class="n">ofGetHeight</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setFPS</span><span class="p">(</span><span class="mi">60</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">bMouseForce</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">keyPressed</span><span class="p">(</span><span class="kt">int</span> <span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="p">...</span><span class="err">略</span><span class="p">...</span>    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="sc">&#39;f&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">bMouseForce</span> <span class="o">=</span> <span class="o">!</span><span class="n">bMouseForce</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p><code>bMouseForce</code> が <code>true</code> のとき、circles の各要素に対して引力をセットします。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bMouseForce</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">get</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAttractionPoint</span><span class="p">(</span><span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="mf">8.0f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">get</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setLinearDamping</span><span class="p">(</span><span class="mf">0.7f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<hr>
+<h2 id="画面外に出たオブジェクトを削除する">画面外に出たオブジェクトを削除する</h2>
+<p>まずは、オブジェクトが画面外に出るような状況にします。上下左右で跳ね返してところを、地面だけで跳ね返すように変更します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">setup</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofSetVerticalSync</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofBackgroundHex</span><span class="p">(</span><span class="mh">0xfdefc2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">init</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setGravity</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// box2d.createBounds(0, 0, ofGetWidth(), ofGetHeight());
+</span></span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">createGround</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">setFPS</span><span class="p">(</span><span class="mi">60</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="n">bMouseForce</span> <span class="o">=</span> <span class="nb">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+<p>そして、画面外に出た <code>boxes</code> と <code>circles</code> をメモリから削除します。</p>
+<figure class="code"><figcaption>ofApp.cpp</figcaption><div class="highlight" caption="ofApp.cpp"><pre tabindex="0" class="chroma"><code class="language-cpp" data-lang="cpp"><span class="line"><span class="cl"><span class="kt">void</span> <span class="n">ofApp</span><span class="o">::</span><span class="n">update</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="n">box2d</span><span class="p">.</span><span class="n">update</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="k">if</span><span class="p">(</span><span class="n">bMouseForce</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span><span class="p">(</span><span class="kt">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="n">i</span><span class="o">&lt;</span><span class="n">circles</span><span class="p">.</span><span class="n">size</span><span class="p">();</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">get</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAttractionPoint</span><span class="p">(</span><span class="n">mouseX</span><span class="p">,</span> <span class="n">mouseY</span><span class="p">,</span> <span class="mf">8.0f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="n">circles</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">get</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setLinearDamping</span><span class="p">(</span><span class="mf">0.7f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl">    <span class="c1">// 画面外に出たオブジェクトを削除
+</span></span></span><span class="line"><span class="cl">    <span class="n">ofRemove</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">ofxBox2dBaseShape</span><span class="o">::</span><span class="n">shouldRemoveOffScreen</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ofRemove</span><span class="p">(</span><span class="n">circles</span><span class="p">,</span> <span class="n">ofxBox2dBaseShape</span><span class="o">::</span><span class="n">shouldRemoveOffScreen</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure>
+
+</div>
+</div>
+<nav class="pager" aria-label="openFrameworksを使う"><span><a href="../../../lectures/openframeworks/osc-2/" rel="prev"><small>前</small>OSC（その２）</a></span><span><a href="../../../lectures/openframeworks/gui/" rel="next"><small>次</small>GUI</a></span></nav>
+
+</main>
+<footer class="site-foot"><div class="wrap"><p><a href="../../../">松山研究室</a><span>Crossover Design Studio</span></p></div></footer>
+
+<script src="../../../js/site.min.435c2a230b7c98113c1acf6cc2dd49548f6103b6835d990595c82cbd8a66017b.js"></script>
+</body>
+</html>

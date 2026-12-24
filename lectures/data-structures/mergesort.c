@@ -1,0 +1,17 @@
+﻿#include "sort.h"
+
+// ********
+// アルゴリズム 7.3  マージソート
+// ********
+void mergesort(
+    double  D[],    // データ D[left], ..., D[right]
+    int     left,   // ソートの対象とする配列 D の左端の位置
+    int     right   // ソートの対象とする配列 D の右端の位置
+)
+{
+
+
+
+}
+
+// **** EOF
